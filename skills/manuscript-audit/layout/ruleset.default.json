@@ -1,0 +1,409 @@
+{
+  "id": "default",
+  "name": "默认（由 Excel 生成）",
+  "version": "0.1.0",
+  "status": "final",
+  "note": "页面: 由样例 排版样例.docx 自动提取；文档标题: 样例聚合 1 段；正文: 样例聚合 4 段；标题1: 样例聚合 2 段；标题2: 样例聚合 2 段；标题3: 样例聚合 1 段；摘要: 样例聚合 1 段；关键词: 样例聚合 1 段；脚注: 样例聚合 1 段；参考文献: 样例聚合 2 段；图题: 样例聚合 1 段；表题: 样例聚合 1 段；表头: 样例聚合 2 段；表内文字: 样例聚合 4 段；图片: 样例聚合 1 段；页眉: 样例聚合 1 段；页脚: 样例聚合 1 段；表格: 样例聚合 1 个表格",
+  "source_excel": "排版规则收集表.xlsx",
+  "tolerance": {
+    "sizePt": 0.5,
+    "spacingPt": 0.5,
+    "marginCm": 0.05
+  },
+  "page": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "columns": 1,
+    "pageNumberStart": 1,
+    "evenAndOddHeaders": true,
+    "firstPageDifferent": true,
+    "marginCm": {
+      "top": 2.54,
+      "bottom": 2.54,
+      "left": 3.18,
+      "right": 3.18
+    }
+  },
+  "roles": {
+    "title": {
+      "label": "文档标题",
+      "fontEastAsia": [
+        "黑体"
+      ],
+      "fontAscii": [
+        "Arial"
+      ],
+      "sizePt": 22,
+      "bold": true,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 30
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 12,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": true,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "body": {
+      "label": "正文",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 12,
+      "align": "justify",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 20
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 2,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "heading1": {
+      "label": "标题1",
+      "fontEastAsia": [
+        "黑体"
+      ],
+      "fontAscii": [
+        "Arial"
+      ],
+      "sizePt": 16,
+      "bold": true,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 24
+      },
+      "spaceBeforePt": 12,
+      "spaceAfterPt": 6,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": true,
+      "pageBreakBefore": true,
+      "widowControl": true
+    },
+    "heading2": {
+      "label": "标题2",
+      "fontEastAsia": [
+        "黑体"
+      ],
+      "fontAscii": [
+        "Arial"
+      ],
+      "sizePt": 14,
+      "bold": true,
+      "align": "left",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 22
+      },
+      "spaceBeforePt": 10,
+      "spaceAfterPt": 5,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": true,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "heading3": {
+      "label": "标题3",
+      "fontEastAsia": [
+        "楷体"
+      ],
+      "fontAscii": [
+        "Arial"
+      ],
+      "sizePt": 12,
+      "bold": true,
+      "align": "left",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 20
+      },
+      "spaceBeforePt": 8,
+      "spaceAfterPt": 4,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": true,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "abstract": {
+      "label": "摘要",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 10.5,
+      "align": "justify",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 18
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 2,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "keywords": {
+      "label": "关键词",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 10.5,
+      "align": "justify",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 18
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "footnote": {
+      "label": "脚注",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "left",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 14
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "references": {
+      "label": "参考文献",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 10.5,
+      "align": "justify",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 18
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "hangingChars": 2,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "figure_caption": {
+      "label": "图题",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 14
+      },
+      "spaceBeforePt": 6,
+      "spaceAfterPt": 3,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "table_caption": {
+      "label": "表题",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 14
+      },
+      "spaceBeforePt": 6,
+      "spaceAfterPt": 3,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "table_header": {
+      "label": "表头",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "bold": true,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 14
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "table_text": {
+      "label": "表内文字",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 14
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "figure_image": {
+      "label": "图片",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 12
+      },
+      "spaceBeforePt": 6,
+      "spaceAfterPt": 3,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true,
+      "maxWidthCm": 12
+    },
+    "header": {
+      "label": "页眉",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "left",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 12
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "footer": {
+      "label": "页脚",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 9,
+      "align": "center",
+      "lineSpacing": {
+        "type": "exact",
+        "pt": 12
+      },
+      "spaceBeforePt": 0,
+      "spaceAfterPt": 0,
+      "firstLineChars": 0,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    }
+  },
+  "table": {
+    "threeLine": true,
+    "headerBold": true,
+    "headerCenter": true,
+    "repeatHeader": true
+  }
+}

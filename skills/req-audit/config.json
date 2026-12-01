@@ -1,0 +1,11 @@
+{
+  "layoutCheck": {
+    "enabled": true
+  },
+  "coverageGuard": {
+    "maxChunks": 3
+  },
+  "agent": {
+    "maxParallel": 5
+  }
+}

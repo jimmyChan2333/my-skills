@@ -1,0 +1,32 @@
+{
+  "name": "manuscript-auditor",
+  "version": "1.8.0",
+  "description": "稿件预处理/终稿导出/规则原料抽取；不调大模型；语义用 Cursor Skill",
+  "type": "module",
+  "bin": {
+    "manuscript-audit": "./src/cli.js"
+  },
+  "scripts": {
+    "audit": "node src/cli.js audit",
+    "report": "node src/cli.js report",
+    "extract": "node src/cli.js extract",
+    "rules-check": "node src/cli.js rules-check",
+    "layout-check": "node src/cli.js layout-check",
+    "layout-build": "node src/cli.js layout-build",
+    "layout-from-sample": "node src/cli.js layout-from-sample",
+    "rules-index": "node src/cli.js rules-index",
+    "rules-cards": "node src/rules/build_rule_cards.js",
+    "rules-prepare": "node src/cli.js rules-prepare",
+    "rules-apply": "node src/cli.js rules-apply"
+  },
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "keywords": ["manuscript", "audit", "chunk"],
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^12.0.0",
+    "exceljs": "^4.3.0",
+    "jszip": "^3.10.1"
+  }
+}

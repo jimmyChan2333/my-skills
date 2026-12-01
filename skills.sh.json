@@ -1,0 +1,22 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Document Audit",
+      "description": "Document review, issue lists and rule/template ingestion.",
+      "skills": [
+        "req-audit",
+        "plan-audit",
+        "manuscript-audit"
+      ]
+    },
+    {
+      "title": "Data Automation",
+      "description": "Reusable web data collection flows.",
+      "skills": [
+        "office-data-assistant"
+      ]
+    }
+  ]
+}

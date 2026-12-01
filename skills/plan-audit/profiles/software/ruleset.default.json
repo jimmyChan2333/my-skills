@@ -1,0 +1,140 @@
+{
+  "id": "default",
+  "name": "默认（由 Excel 生成）",
+  "version": "2026.1",
+  "status": "draft",
+  "note": "页面: 由样例 物品软件类方案模板_含标准附件.docx 自动提取；正文: 样例聚合 26 段；标题1: 样例聚合 8 段；表题: 样例聚合 11 段；表头: 样例聚合 64 段；表内文字: 样例聚合 136 段；表格: 样例聚合 14 个表格；题注: 由样例题注段落归纳编号格式",
+  "source_excel": "layout_checklist.xlsx",
+  "tolerance": {
+    "sizePt": 0.5,
+    "spacingPt": 0.5,
+    "marginCm": 0.05
+  },
+  "page": {
+    "paper": "A4",
+    "orientation": "portrait",
+    "columns": 1,
+    "evenAndOddHeaders": true,
+    "firstPageDifferent": false,
+    "marginCm": {
+      "top": 2.54,
+      "bottom": 2.54,
+      "left": 3.18,
+      "right": 3.18
+    }
+  },
+  "roles": {
+    "body": {
+      "label": "正文",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 12,
+      "bold": true,
+      "align": "justify",
+      "lineSpacing": {
+        "type": "auto",
+        "multiple": 1.5
+      },
+      "spaceBeforePt": 8,
+      "spaceAfterPt": 8,
+      "firstLineChars": 2,
+      "color": "14365f",
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "heading1": {
+      "label": "标题1",
+      "fontEastAsia": [
+        "黑体"
+      ],
+      "fontAscii": [
+        "黑体"
+      ],
+      "sizePt": 16,
+      "bold": true,
+      "align": "center",
+      "spaceBeforePt": 12,
+      "spaceAfterPt": 12,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "table_caption": {
+      "label": "表题",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 10.5,
+      "bold": true,
+      "align": "center",
+      "spaceBeforePt": 6,
+      "spaceAfterPt": 4,
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "table_header": {
+      "label": "表头",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 10.5,
+      "bold": true,
+      "align": "center",
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    },
+    "table_text": {
+      "label": "表内文字",
+      "fontEastAsia": [
+        "宋体"
+      ],
+      "fontAscii": [
+        "Times New Roman"
+      ],
+      "sizePt": 10.5,
+      "bold": false,
+      "align": "left",
+      "italic": false,
+      "underline": false,
+      "keepNext": false,
+      "pageBreakBefore": false,
+      "widowControl": true
+    }
+  },
+  "table": {
+    "threeLine": false,
+    "headerBold": true,
+    "headerCenter": true,
+    "repeatHeader": true,
+    "headerRows": 1
+  },
+  "caption": {
+    "table": {
+      "format": "表N"
+    }
+  },
+  "source_template": "F:/工具/测评方案审核助手/规则原料/物品软件类方案模板_含标准附件.docx",
+  "source_sha1": "294a246fd62057d8628a3a6a45d4cff9ee3ad883",
+  "template_version": "2026.1"
+}

@@ -1,0 +1,7 @@
+{
+  "slug": "req",
+  "display": "需求文档",
+  "semanticRulesDirs": ["rules/req"],
+  "skeleton": "skeleton.md",
+  "requireProfile": true
+}

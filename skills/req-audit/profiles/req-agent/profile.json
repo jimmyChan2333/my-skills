@@ -1,0 +1,7 @@
+{
+  "slug": "req-agent",
+  "display": "Agent需求文档",
+  "semanticRulesDirs": ["rules/req", "rules/req-agent"],
+  "skeleton": "skeleton.md",
+  "requireProfile": true
+}

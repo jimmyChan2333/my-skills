@@ -1,0 +1,18 @@
+# ===== 隐私与运行时数据（不入库）=====
+# 登录态含 Cookie，严禁入库
+workflows/*/session.json
+# 运行产出（体积大、可再生；台账 runs.md 与 runs/ 分析状态照常入库）
+workflows/*/output/
+# 全量快照备份（体积大，与版本链冗余）
+workflows/*/backups/
+# AI 会话本地记忆（非 skill 本体）
+.workbuddy/
+# 一次性垃圾残骸隔离区
+.pending-del/
+
+# ===== 通用忽略 =====
+tools/__pycache__/
+*.pyc
+*.tmp
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,8 @@
+{
+  "layoutCheck": {
+    "enabled": false
+  },
+  "annotate": {
+    "enabled": true
+  }
+}

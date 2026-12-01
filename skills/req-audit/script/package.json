@@ -1,0 +1,39 @@
+{
+  "name": "plan-auditor",
+  "version": "2.3.1",
+  "description": "需求文档预处理/附件勾稽/终稿导出/规则原料抽取；不调大模型；语义由 Agent 分轮完成",
+  "type": "module",
+  "bin": {
+    "plan-audit": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/resume.test.mjs test/journal.test.mjs test/revision_guard.test.mjs test/presentation.test.mjs test/wp7.test.mjs",
+    "audit": "node src/cli.js audit",
+    "report": "node src/cli.js report",
+    "extract": "node src/cli.js extract",
+    "profiles": "node src/cli.js profiles",
+    "rules-check": "node src/cli.js rules-check",
+    "layout-check": "node src/cli.js layout-check",
+    "rules-index": "node src/cli.js rules-index",
+    "rules-cards": "node src/rules/build_rule_cards.js",
+    "rules-prepare": "node src/cli.js rules-prepare",
+    "rules-apply": "node src/cli.js rules-apply",
+    "template-extract": "node src/cli.js template-extract",
+    "template-apply": "node src/cli.js template-apply"
+  },
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "keywords": [
+    "plan",
+    "evaluation",
+    "audit",
+    "chunk"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^12.0.0",
+    "exceljs": "^4.3.0",
+    "jszip": "^3.10.1"
+  }
+}
