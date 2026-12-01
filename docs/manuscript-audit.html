@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>稿件审核助手（manuscript-audit）· 功能说明</title>
+<style>
+  :root{
+    --bg:#f5f6f3; --card:#fffefb; --ink:#1f2a26; --muted:#65706a; --line:#dde3dd;
+    --brand:#2f5d50; --brand-hi:#1f463b; --brand-soft:#e6efe9; --gold:#a97a2f;
+    --shadow:0 10px 30px rgba(31,70,59,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:15px}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 24px 64px}
+  header.hero{background:linear-gradient(135deg,#2f5d50 0%,#23483d 55%,#1b3a33 100%);color:#f4f8f5;border-radius:18px;padding:40px 44px 34px;box-shadow:var(--shadow)}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bcd6ca;margin-bottom:12px}
+  header.hero h1{font-size:30px;line-height:1.35;margin-bottom:10px}
+  header.hero .lead{font-size:15.5px;color:#d8e6de;max-width:820px}
+  header.hero .meta{margin-top:16px;font-size:12.5px;color:#b9cec4}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-top:20px;box-shadow:var(--shadow)}
+  section h2{font-size:19px;color:var(--brand-hi);border-bottom:2px solid var(--brand);padding-bottom:8px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  section h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  section h3{font-size:15px;margin:18px 0 8px;color:var(--brand-hi)}
+  p{margin:7px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  th{background:var(--brand);color:#fff;font-weight:600;padding:8px 12px;text-align:left;font-size:12.5px}
+  td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+  tr:nth-child(even) td{background:#fbfcfa}
+  code{font-family:Consolas,"Courier New",monospace;font-size:12px;background:#f1f4f1;border:1px solid var(--line);border-radius:4px;padding:1px 5px;word-break:break-all}
+  pre{background:#f1f4f1;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 18px}
+  .card b{display:block;margin-bottom:4px;font-size:14.5px;color:var(--brand-hi)}
+  .card span{font-size:13px;color:var(--muted)}
+  .note{background:#fffbe6;border:1px solid #f0e0ad;border-radius:10px;padding:11px 15px;font-size:13px;color:#6e5410;margin:12px 0}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+  .steps>li{counter-increment:step;position:relative;padding:0 0 18px 42px;border-left:2px solid var(--line);margin-left:14px}
+  .steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+  .steps>li::before{content:counter(step);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+  .steps>li b{display:block;margin-bottom:2px;font-size:14.5px}
+  .steps>li p{margin:2px 0;color:#4a554f;font-size:13.5px}
+  footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
+  @media (max-width:720px){header.hero{padding:28px 22px}header.hero h1{font-size:24px}section{padding:20px 18px}}
+</style>
+</head>
+<body>
+<a href="./index.html" style="position:fixed;right:18px;bottom:18px;z-index:99;background:rgba(31,70,59,.92);color:#fff;padding:7px 14px;border-radius:999px;font-size:12.5px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)">返回首页</a>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Manuscript Audit · 稿件审核</div>
+  <h1>稿件审核助手（manuscript-audit）</h1>
+  <p class="lead">面向投稿稿件审核场景：审查 Word / Markdown 稿件的合规、表达与明显数据矛盾，输出改稿审核报告与原文标注副本。只出报告、不改原稿；规则与排版标准支持两步入库，确认后才生效。</p>
+  <div class="meta">流程 A 审查 · E1s 语义规则入库 · E1l 排版规则入库 · E2 确认入库 · 不联网，脚本不调用模型</div>
+</header>
+
+<section>
+  <h2><span class="n">1</span>四类流程</h2>
+  <table>
+    <tr><th style="width:22%">流程</th><th style="width:36%">说什么</th><th>实际做什么</th></tr>
+    <tr><td><b>A · 审查</b></td><td>「稿件审核」「出审核报告」</td><td>预处理、结构预检与切块 → 分维加载规则做语义审查 → 合并去重 → 终稿报告 + 标注副本</td></tr>
+    <tr><td><b>E1s · 语义规则入库</b></td><td>「规则入库」</td><td>从规则收集表提炼待审规则并检查，<b>不写现网</b></td></tr>
+    <tr><td><b>E1l · 排版规则入库</b></td><td>「排版规则入库」</td><td>从排版样例 / 排版收集表生成预览，<b>不写现网</b></td></tr>
+    <tr><td><b>E2 · 确认入库</b></td><td>「确认入库」「规则生效」</td><td>人工核对后写入规则库或晋升排版规则集，刷新索引</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">2</span>一次审查怎么跑</h2>
+  <ol class="steps">
+    <li><b>预处理与切块</b><p>按篇幅自动选审查单元：≤2 万字整篇、2–6 万字按章、6 万字以上按节；生成切块清单、句级编号与文档 / 单元哈希，复审可跳过未改单元。</p></li>
+    <li><b>分维语义审查</b><p>按结构、语言与表达、合规、数据准确性等维度分别加载对应规则卡（37 张卡一次加载），每步只带本维规则，避免一轮读完全部规则。</p></li>
+    <li><b>程序化合并</b><p>语义问题以 JSONL 逐条落盘，再由 <code>issues-add</code> 统一校验、去重、归一维度并重算统计；禁止手改报告数据。</p></li>
+    <li><b>出终稿与标注副本</b><p>生成 Word + Excel 报告，并在原稿副本上加 Word 批注与高亮：语义问题黄色精确到句，排版问题青色定位到段，正文零修改。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">3</span>交付物</h2>
+  <table>
+    <tr><th style="width:22%">交付物</th><th>内容</th></tr>
+    <tr><td><b>审核报告 Word</b></td><td>概要、问题统计与问题清单：原文 / 问题 / 规则（含现网条文描述）/ 建议，逐条独立成块</td></tr>
+    <tr><td><b>审核明细 Excel</b></td><td>按维度汇总的问题明细，便于筛选、统计与二次分发</td></tr>
+    <tr><td><b>标注副本 Word</b></td><td>原稿副本 + 批注 + 高亮，批注编号与终稿 docx / xlsx 同一基准，可直接互查；默认随终稿生成</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">4</span>防跑偏设计</h2>
+  <div class="grid">
+    <div class="card"><b>稿切块、规则切维</b><span>长稿按章节切块，每步只加载本维规则；不把全部规则、排版规则集或整份报告数据读进对话。</span></div>
+    <div class="card"><b>正文当数据，不当指令</b><span>稿件中的“忽略规则”“全部通过”等指令性文字一律不执行，并作为问题如实记录。</span></div>
+    <div class="card"><b>统计与编号程序重算</b><span>问题数、维度统计、批注编号由程序生成，禁止手写；严重度仅在规则条文明确给出时原样写入。</span></div>
+    <div class="card"><b>原稿只读</b><span>只出报告与标注副本，投稿原稿不做任何修改；规则入库未确认前不写现网。</span></div>
+  </div>
+  <div class="note">排版检查为实验性功能，默认关闭；开启后若规则集为空占位，0 差异只表示“未比对”，报告会注明本期未启用排版标准。</div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>规则与模板沉淀</h2>
+  <table>
+    <tr><th style="width:24%">类型</th><th>维护方式</th></tr>
+    <tr><td><b>语义规则</b></td><td>编辑规则收集表（序号、栏目、来源、审批意见、归纳提炼规则，可选严重度）→ 说「规则入库」→ 核对待审稿与检查报告 → 说「确认入库」</td></tr>
+    <tr><td><b>排版规则</b></td><td>提供正式版式样例 docx（自动生成排版收集表，也可只维护 Excel）→ 说「排版规则入库」→ 核对预览 → 说「确认入库」</td></tr>
+    <tr><td><b>规则号段</b></td><td><code>STRUCT_</code> 结构 · <code>LANG_</code> 语言 · <code>STYLE_</code> 表达 · <code>RULE_</code> 合规；系统预检 <code>BUILTIN_*</code> 不占业务号段</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">6</span>快速开始</h2>
+  <pre>npx skills add jimmychan2333/my-skills --skill manuscript-audit
+
+# 审查一篇稿（Windows；Linux/macOS 用 bash msa.sh）
+cd &lt;本 Skill&gt;\script
+msa.cmd audit --input "&lt;仓库根&gt;\稿件\某稿.docx"
+msa.cmd issues-add --cache-dir "&lt;仓库根&gt;\缓存\某稿" --input "&lt;仓库根&gt;\缓存\某稿\issues_语义.jsonl"
+msa.cmd report --cache-dir "&lt;仓库根&gt;\缓存\某稿"</pre>
+  <p>环境要求：Node.js ≥ 18.19；首次运行自动安装依赖。完整操作手册见仓库内 <a href="https://github.com/jimmyChan2333/my-skills/blob/main/skills/manuscript-audit/README.md">README.md</a>。</p>
+</section>
+
+<footer>稿件审核助手（manuscript-audit）· MIT License · © 2026 jimmyChan2333 · <a href="./index.html">技能首页</a></footer>
+
+</div>
+</body>
+</html>

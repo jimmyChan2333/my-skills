@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>办公数据助手（office-data-assistant）· 功能说明</title>
+<style>
+  :root{
+    --bg:#f5f6f3; --card:#fffefb; --ink:#1f2a26; --muted:#65706a; --line:#dde3dd;
+    --brand:#2f5d50; --brand-hi:#1f463b; --brand-soft:#e6efe9; --gold:#a97a2f;
+    --shadow:0 10px 30px rgba(31,70,59,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:15px}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:26px 24px 64px}
+  header.hero{background:linear-gradient(135deg,#2f5d50 0%,#23483d 55%,#1b3a33 100%);color:#f4f8f5;border-radius:18px;padding:40px 44px 34px;box-shadow:var(--shadow)}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bcd6ca;margin-bottom:12px}
+  header.hero h1{font-size:30px;line-height:1.35;margin-bottom:10px}
+  header.hero .lead{font-size:15.5px;color:#d8e6de;max-width:820px}
+  header.hero .meta{margin-top:16px;font-size:12.5px;color:#b9cec4}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-top:20px;box-shadow:var(--shadow)}
+  section h2{font-size:19px;color:var(--brand-hi);border-bottom:2px solid var(--brand);padding-bottom:8px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  section h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  section h3{font-size:15px;margin:18px 0 8px;color:var(--brand-hi)}
+  p{margin:7px 0}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+  th{background:var(--brand);color:#fff;font-weight:600;padding:8px 12px;text-align:left;font-size:12.5px}
+  td{border:1px solid var(--line);padding:8px 12px;vertical-align:top}
+  tr:nth-child(even) td{background:#fbfcfa}
+  code{font-family:Consolas,"Courier New",monospace;font-size:12px;background:#f1f4f1;border:1px solid var(--line);border-radius:4px;padding:1px 5px;word-break:break-all}
+  pre{background:#f1f4f1;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.65;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:14px 18px}
+  .card b{display:block;margin-bottom:4px;font-size:14.5px;color:var(--brand-hi)}
+  .card span{font-size:13px;color:var(--muted)}
+  .note{background:#fffbe6;border:1px solid #f0e0ad;border-radius:10px;padding:11px 15px;font-size:13px;color:#6e5410;margin:12px 0}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+  .steps>li{counter-increment:step;position:relative;padding:0 0 18px 42px;border-left:2px solid var(--line);margin-left:14px}
+  .steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+  .steps>li::before{content:counter(step);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+  .steps>li b{display:block;margin-bottom:2px;font-size:14.5px}
+  .steps>li p{margin:2px 0;color:#4a554f;font-size:13.5px}
+  footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
+  @media (max-width:720px){header.hero{padding:28px 22px}header.hero h1{font-size:24px}section{padding:20px 18px}}
+</style>
+</head>
+<body>
+<a href="./index.html" style="position:fixed;right:18px;bottom:18px;z-index:99;background:rgba(31,70,59,.92);color:#fff;padding:7px 14px;border-radius:999px;font-size:12.5px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.18)">返回首页</a>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Office Data Assistant · 网页取数自动化</div>
+  <h1>办公数据助手（office-data-assistant）</h1>
+  <p class="lead">把每天固定重复的网页操作——登录、取数、下载报表——跑通一次固化成流程档案，之后每天一句话照档案执行。全程零代码；页面改版可自动诊断修复，修复产生新版本，历史版本永不覆盖、随时回滚。</p>
+  <div class="meta">流程隔离 · 版本链 append-only · 候选确认制 · 渐进式安装 · Windows / Linux / macOS</div>
+</header>
+
+<section>
+  <h2><span class="n">1</span>日常就一句话</h2>
+  <table>
+    <tr><th style="width:34%">你说</th><th>效果</th></tr>
+    <tr><td>「有什么流程」</td><td>列出全部流程：已固化的可随时跑，草稿的等你确认</td></tr>
+    <tr><td>「跑今天的销售报表」</td><td>自动登录 → 下载 → 统计 → 给简报</td></tr>
+    <tr><td>「把今天的都跑一遍」</td><td>所有已固化流程依次执行，最后给汇总</td></tr>
+    <tr><td>「XX 流程跑不了了」</td><td>自动诊断网页变化并修复，改动存为新版本，不影响旧版本</td></tr>
+    <tr><td>「把 XX 流程恢复到上个版本」</td><td>一句话回滚到任意历史版本</td></tr>
+    <tr><td>「暂停 XX 流程」</td><td>停用但不删除，需要时再启用</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">2</span>第一次用：把流程固化下来</h2>
+  <ol class="steps">
+    <li><b>说清楚要做什么</b><p>回答几个问题：哪个系统、登录方式、要下载什么报表、下载后要不要统计、结果给谁。</p></li>
+    <li><b>陪跑一次</b><p>AI 打开浏览器陪你走一遍流程，你只需在登录界面手动登录一次。</p></li>
+    <li><b>自动固化</b><p>走通后流程被保存为专属档案与定位信息；之后系统不变就能一直用，新流程先进入草稿区，确认产出无误后才转为已固化。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">3</span>设计要点</h2>
+  <div class="grid">
+    <div class="card"><b>一个流程一个工作空间</b><span>流程档案、定位信息、下载的报表、执行记录、登录会话、版本与备份全部集中存放，统一登记在总表。</span></div>
+    <div class="card"><b>版本永不覆盖</b><span>每次修改生成新版本，版本库只增不改；任何历史版本都能切换使用或回滚。</span></div>
+    <div class="card"><b>候选确认制</b><span>修改先落在工作副本，试运行并经你确认后才固化；被否决的修改直接丢弃，不进版本链。</span></div>
+    <div class="card"><b>多级定位复现</b><span>每个关键步骤记录语义角色、可见文本、测试锚点、CSS 与 XPath 兜底，执行时按优先级复现，不自由发挥。</span></div>
+    <div class="card"><b>敏感信息不入档</b><span>密码等敏感信息不写入流程档案或定位文件；登录过期时提示你手动登录一次，完成后自动继续。</span></div>
+    <div class="card"><b>只看和下载</b><span>涉及提交、审批等写操作时先向你确认；下载文件从不覆盖旧文件，重名自动加时间戳。</span></div>
+  </div>
+  <div class="note">分析统计是流程中的一种步骤类型，可以出现在任意位置并多次出现；分析逻辑固化在流程工作空间内，随版本一起管理，简报数字必须来自分析函数输出。</div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>渐进式安装</h2>
+  <p>不必一次装全，按需逐级补；每装一级运行 <code>node tools/flowctl.js check-env</code>，它会显示当前能力等级和下一步缺什么。</p>
+  <table>
+    <tr><th style="width:16%">阶梯</th><th style="width:34%">安装</th><th>解锁能力</th></tr>
+    <tr><td>0</td><td>Node.js ≥ 16</td><td>流程建立、版本管理、查看与体检</td></tr>
+    <tr><td>1</td><td>+ Python ≥ 3.8</td><td>执行分析步骤、接口 / 内容抓取类流程</td></tr>
+    <tr><td>2</td><td>+ Playwright 与 Chromium</td><td>网页取数、点击、下载类流程</td></tr>
+    <tr><td>可选</td><td>+ python-docx / pypdf</td><td>Word 报告增强 / PDF 输入解析</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">5</span>快速开始</h2>
+  <pre>npx skills add jimmychan2333/my-skills --skill office-data-assistant
+
+# 体检环境（显示能力等级与缺失项）
+node tools/flowctl.js check-env
+
+# 日常执行一个流程
+node tools/flowctl.js run &lt;ID&gt;</pre>
+  <p>对 AI 说「我要新建一个每日流程」即可开始固化。完整用户说明书见仓库内 <a href="https://github.com/jimmyChan2333/my-skills/blob/main/skills/office-data-assistant/README.md">README.md</a>。</p>
+</section>
+
+<footer>办公数据助手（office-data-assistant）· MIT License · © 2026 jimmyChan2333 · <a href="./index.html">技能首页</a></footer>
+
+</div>
+</body>
+</html>
