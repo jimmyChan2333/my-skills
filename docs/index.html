@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Skills Collection · 文档审核与办公自动化</title>
+<style>
+  :root{
+    --bg:#f5f6f3; --card:#fffefb; --ink:#1f2a26; --muted:#65706a; --line:#dde3dd;
+    --brand:#2f5d50; --brand-hi:#1f463b; --brand-soft:#e6efe9; --gold:#a97a2f;
+    --shadow:0 10px 30px rgba(31,70,59,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;line-height:1.75;font-size:15px}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{font-weight:700;letter-spacing:.04em;color:var(--brand-hi)}
+  .top nav{display:flex;gap:20px;font-size:14px}
+  header.hero{background:linear-gradient(135deg,#2f5d50 0%,#23483d 55%,#1b3a33 100%);color:#f4f8f5;border-radius:20px;padding:52px 52px 44px;margin-bottom:28px;box-shadow:var(--shadow)}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#bcd6ca;margin-bottom:14px}
+  header.hero h1{font-size:34px;line-height:1.35;font-weight:700;max-width:760px;margin-bottom:14px}
+  header.hero .lead{font-size:16px;color:#d8e6de;max-width:720px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .chip{font-size:12.5px;padding:4px 12px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:#e7f0ea}
+  .install{margin-top:28px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:14px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+  .install code{font-family:Consolas,"Courier New",monospace;font-size:13.5px;color:#f1f7f3;word-break:break-all}
+  .install .links{display:flex;gap:16px;font-size:13.5px;white-space:nowrap}
+  .install .links a{color:#cfe3d9}
+  section{margin:40px 0}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+  .sec-head h2{margin:0;font-size:22px}
+  .sec-head .hint{color:var(--muted);font-size:13px;margin-left:auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .16s ease,border-color .16s ease}
+  .card:hover{transform:translateY(-3px);border-color:#b9cdc1}
+  .card .no{font-family:Consolas,monospace;font-size:12px;color:var(--gold);letter-spacing:.08em}
+  .card h3{font-size:18px;margin:4px 0 2px}
+  .card .en{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:10px}
+  .card p{font-size:13.8px;color:#44514b;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 12px}
+  .tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand-hi)}
+  .cmd{font-family:Consolas,"Courier New",monospace;font-size:11.8px;background:#f1f4f1;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:#3a443f;word-break:break-all}
+  .card .more{margin-top:14px;font-size:13.5px;font-weight:600}
+  .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:16px 18px}
+  .note b{display:block;margin-bottom:4px;font-size:14.5px}
+  .note span{font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);margin-top:46px;padding:22px 0 40px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+  @media (max-width:720px){
+    header.hero{padding:34px 26px 30px;border-radius:16px}
+    header.hero h1{font-size:26px}
+    .top{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">AGENT SKILLS COLLECTION</div>
+    <nav>
+      <a href="https://github.com/jimmyChan2333/my-skills">GitHub</a>
+      <a href="https://www.skills.sh/jimmychan2333/my-skills">skills.sh</a>
+      <a href="./plan-audit.html">方案审核</a>
+      <a href="./req-audit.html">需求审查</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <div class="eyebrow">Document Audit · Data Automation</div>
+    <h1>把重复的文档审核与网页取数，变成一句话的事</h1>
+    <p class="lead">四个可复用的 Agent Skills：审查需求文档、测评方案与投稿稿件，或把每天固定的网页取数流程固化为一条命令。全部离线可跑，输出可定位、可复算、可入库。</p>
+    <div class="meta">
+      <span class="chip">4 个技能</span>
+      <span class="chip">MIT 开源</span>
+      <span class="chip">兼容 Claude Code / Cursor 等 Agent</span>
+    </div>
+    <div class="install">
+      <code>npx skills add jimmychan2333/my-skills</code>
+      <div class="links">
+        <a href="https://github.com/jimmyChan2333/my-skills">查看仓库</a>
+        <a href="https://www.skills.sh/jimmychan2333/my-skills">skills.sh 收录页</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>技能一览</h2>
+      <span class="hint">按需单独安装，不装多余的</span>
+    </div>
+    <div class="grid">
+
+      <article class="card">
+        <div class="no">01 / REQ</div>
+        <h3>需求文档审查助手</h3>
+        <div class="en">req-audit</div>
+        <p>审查 PRD 与需求规格说明书，输出能定位到原文的问题清单；支持修订后复审、增量比对与需求规则入库。</p>
+        <div class="tags"><span class="tag">需求评审</span><span class="tag">问题清单</span><span class="tag">规则入库</span></div>
+        <div class="cmd">npx skills add jimmychan2333/my-skills --skill req-audit</div>
+        <a class="more" href="./req-audit.html">查看用户手册 →</a>
+      </article>
+
+      <article class="card">
+        <div class="no">02 / PLAN</div>
+        <h3>测评方案审核助手</h3>
+        <div class="en">plan-audit</div>
+        <p>审查服务类与物品软件类测评方案：引擎做排版、结构、附件勾稽与模板比对，模型做六维语义审查，产出 Word + Excel 报告与原文标注副本。</p>
+        <div class="tags"><span class="tag">测评方案</span><span class="tag">双交付物</span><span class="tag">防幻觉</span></div>
+        <div class="cmd">npx skills add jimmychan2333/my-skills --skill plan-audit</div>
+        <a class="more" href="./plan-audit.html">查看技术说明 →</a>
+      </article>
+
+      <article class="card">
+        <div class="no">03 / MANUSCRIPT</div>
+        <h3>稿件审核助手</h3>
+        <div class="en">manuscript-audit</div>
+        <p>审查投稿 Word / Markdown 稿件的合规、表达与明显数据矛盾，输出改稿审核报告，支持审核规则持续入库。</p>
+        <div class="tags"><span class="tag">投稿审核</span><span class="tag">合规检查</span><span class="tag">数据一致性</span></div>
+        <div class="cmd">npx skills add jimmychan2333/my-skills --skill manuscript-audit</div>
+        <a class="more" href="https://github.com/jimmyChan2333/my-skills/tree/main/skills/manuscript-audit">查看说明 →</a>
+      </article>
+
+      <article class="card">
+        <div class="no">04 / OFFICE</div>
+        <h3>办公数据助手</h3>
+        <div class="en">office-data-assistant</div>
+        <p>把每天固定的网页取数操作固化为可复用流程，一句话自动登录、取数、下载报表并生成简报；流程可版本回滚。</p>
+        <div class="tags"><span class="tag">网页取数</span><span class="tag">流程固化</span><span class="tag">报表下载</span></div>
+        <div class="cmd">npx skills add jimmychan2333/my-skills --skill office-data-assistant</div>
+        <a class="more" href="https://github.com/jimmyChan2333/my-skills/tree/main/skills/office-data-assistant">查看说明 →</a>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>共同的设计取向</h2>
+      <span class="hint">审核类技能的三条底线</span>
+    </div>
+    <div class="notes">
+      <div class="note"><b>问题可定位</b><span>每条问题回到章节、句子编号与原文，审核人员可以直接核对与修改。</span></div>
+      <div class="note"><b>结果可复算</b><span>排版、结构、附件勾稽由确定性算法完成，同一份稿子两轮运行结果一致。</span></div>
+      <div class="note"><b>规则可沉淀</b><span>规则与模板支持入库，人工确认后才生效，工具不会自行改动审查标准。</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>MIT License · © 2026 jimmyChan2333</span>
+    <span><a href="https://github.com/jimmyChan2333/my-skills">GitHub</a> · <a href="https://www.skills.sh/jimmychan2333/my-skills">skills.sh</a></span>
+  </footer>
+
+</div>
+</body>
+</html>

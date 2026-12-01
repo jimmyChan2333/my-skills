@@ -4,6 +4,8 @@ Four reusable agent skills for document review and repetitive web data collectio
 
 These skills follow the [Agent Skills specification](https://agentskills.io/specification) and are intended for use with the [skills CLI](https://github.com/vercel-labs/skills) and the [skills.sh](https://skills.sh) directory.
 
+**Online showcase:** https://jimmychan2333.github.io/my-skills/
+
 ## Skills
 
 | Skill | Display name | What it does |

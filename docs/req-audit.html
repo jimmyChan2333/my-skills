@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>需求文档审查 · 用户手册</title>
+<style>
+  :root{
+    --paper:#F7F4EC; --card:#FFFDF7; --ink:#23211C; --muted:#6B655A;
+    --line:#DED8CA; --brand:#2F5D50; --brand-soft:#E4EEE8; --brand-hi:#1F463B;
+    --warn:#8A5A1F; --warn-soft:#FBF0DD; --info:#2C536E; --info-soft:#E7F0F5;
+    --radius:14px; --max:1080px;
+    --font:"Microsoft YaHei","PingFang SC","Noto Sans SC",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);line-height:1.75;font-size:15.5px}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  header.top{background:linear-gradient(135deg,#2F5D50,#203F36);color:#F8F4E9;padding:38px 0 30px}
+  header.top h1{margin:0 0 8px;font-size:30px;letter-spacing:.5px}
+  header.top p{margin:0;color:#DCE8E1;font-size:15px}
+  .badge{display:inline-block;margin-top:14px;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:12.5px;color:#EAF3EE}
+  .layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;max-width:var(--max);margin:0 auto;padding:0 20px}
+  aside{position:sticky;top:18px;align-self:start;padding:22px 0 40px}
+  aside .side-title{font-size:12px;letter-spacing:.12em;color:var(--muted);margin:0 0 10px;text-transform:uppercase}
+  aside a{display:flex;gap:9px;align-items:baseline;padding:8px 10px;border-radius:9px;color:var(--muted);font-size:14px}
+  aside a:hover{background:#EDE8DC;color:var(--ink);text-decoration:none}
+  aside a .no{font-size:11px;color:#9A9384;min-width:22px}
+  main{padding:34px 0 70px;min-width:0}
+  section{margin:0 0 52px;scroll-margin-top:20px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:9px;margin-bottom:18px}
+  .sec-head .no{background:var(--brand);color:#FFF9EC;border-radius:7px;padding:2px 9px;font-size:13px;font-weight:700}
+  .sec-head h2{margin:0;font-size:23px}
+  .sec-head .hint{color:var(--muted);font-size:13px;margin-left:auto}
+  h3{font-size:17.5px;margin:26px 0 10px}
+  p{margin:9px 0}
+  .lead{font-size:16.5px;color:#3A362E}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 17px}
+  .card b.tt{display:block;font-size:15.5px;margin-bottom:5px}
+  .card p{margin:5px 0;color:var(--muted);font-size:14px}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;margin-bottom:8px;background:var(--brand-soft);color:var(--brand-hi)}
+  .tag.warn{background:var(--warn-soft);color:var(--warn)}
+  .tag.info{background:var(--info-soft);color:var(--info)}
+  .say{background:var(--brand-soft);border-left:4px solid var(--brand);border-radius:0 10px 10px 0;padding:10px 14px;margin:10px 0;font-size:15px}
+  .say b{color:var(--brand-hi)}
+  .note{border-radius:10px;padding:11px 14px;margin:12px 0;font-size:14px;border:1px solid var(--line);background:#FFFDF7}
+  .note.info{background:var(--info-soft);border-color:#CADDE8;color:#24475E}
+  .note.warn{background:var(--warn-soft);border-color:#EAD3AE;color:#6E4715}
+  .note b{font-weight:700}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:14px 0}
+  .steps>li{counter-increment:step;position:relative;padding:0 0 18px 44px;border-left:2px solid var(--line);margin-left:15px}
+  .steps>li:last-child{border-left-color:transparent;padding-bottom:0}
+  .steps>li::before{content:counter(step);position:absolute;left:-15px;top:0;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#FFF9EC;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps>li b{display:block;margin-bottom:3px;font-size:15.5px}
+  .steps>li p{margin:3px 0;color:#4D473D;font-size:14.5px}
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#F0EBDF;font-size:13px;color:#4A4438}
+  tr:last-child td{border-bottom:none}
+  ul.tight{margin:8px 0;padding-left:20px}
+  ul.tight li{margin:5px 0}
+  details.fold{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:0 14px;margin:10px 0}
+  details.fold summary{cursor:pointer;padding:12px 0;font-weight:600;font-size:14.5px;list-style:none}
+  details.fold summary::-webkit-details-marker{display:none}
+  details.fold summary::before{content:"▸";display:inline-block;margin-right:8px;color:var(--brand);transition:transform .15s}
+  details.fold[open] summary::before{transform:rotate(90deg)}
+  details.fold .body{padding:0 0 14px;color:#4D473D;font-size:14.5px}
+  footer{border-top:1px solid var(--line);padding:22px 0 50px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+  .file{font-weight:600;color:#3B352A}
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;padding:18px 0 0;border-bottom:1px solid var(--line)}
+    aside nav{display:flex;flex-wrap:wrap;gap:4px}
+    aside a{background:#EFEADF}
+    .g2,.g3{grid-template-columns:1fr}
+    .sec-head .hint{display:none}
+  }
+  @media print{
+    header.top{background:#fff;color:#000;border-bottom:1px solid #999}
+    aside{display:none}.layout{display:block;max-width:none;padding:0}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>需求文档审查 · 用户手册</h1>
+    <p>给非技术用户的完整操作说明：怎么发起审查、怎么看报告、怎么开会定修改、改完怎么再看一遍。</p>
+    <span class="badge">不需要懂技术，也不需要记操作步骤</span>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <p class="side-title">目录</p>
+    <nav>
+      <a href="#s0"><span class="no">00</span>快速了解</a>
+      <a href="#s1"><span class="no">01</span>第一次审查</a>
+      <a href="#s2"><span class="no">02</span>看懂报告</a>
+      <a href="#s3"><span class="no">03</span>报告讨论与裁决</a>
+      <a href="#s4"><span class="no">04</span>变更调整与复查</a>
+      <a href="#s5"><span class="no">05</span>中断了怎么办</a>
+      <a href="#s6"><span class="no">06</span>版本与文件</a>
+      <a href="#s7"><span class="no">07</span>常见问题</a>
+      <a href="#s8"><span class="no">08</span>需要技术帮助</a>
+    </nav>
+  </aside>
+
+  <main>
+
+    <section id="s0">
+      <div class="sec-head"><span class="no">00</span><h2>快速了解</h2><span class="hint">3 分钟知道全貌</span></div>
+      <p class="lead">这个手册只讲“怎么用”。你不需要懂背后的原理，也不需要记操作步骤；需要操作时，把手册里的“你可以这样说”直接发给 AI 即可。</p>
+
+      <h3>一次完整审查通常经历 4 个阶段</h3>
+      <div class="grid g2">
+        <div class="card"><span class="tag">初审</span><b class="tt">把需求文档交给 AI</b><p>AI 会分小段检查：目标、功能、边界、数据、验收、表达。最后给你报告和问题清单。</p></div>
+        <div class="card"><span class="tag">讨论</span><b class="tt">和团队开会定改不改</b><p>对着问题清单逐条决定：要改、不改、待定。不改的要写理由。</p></div>
+        <div class="card"><span class="tag">修改</span><b class="tt">让 AI 改，或作者自己改</b><p>句子和验收标准可以让 AI 出修改建议；表格、流程图、结构由作者直接改 Word。</p></div>
+        <div class="card"><span class="tag">复查</span><b class="tt">只检查改动过的地方</b><p>改完后再让 AI 看一遍，你逐条确认“修好了”还是“还在”，最后拿到新版报告。</p></div>
+      </div>
+      <div class="note info"><b>一句话记住：</b>先找问题 → 再定改不改 → 改完只查改动 → 出新版。<br><b>注意：</b>初审可能一次完成，也可能中断后恢复；修改有“让 AI 改”和“作者自己改”两条路；复查后如果还有要改的，会进入下一版。不是一条必须严格按顺序走完的直线。</div>
+
+      <h3>你会拿到什么</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>文件</th><th>用途</th><th>什么时候看</th></tr>
+        <tr><td><b>审查报告</b>（Word）</td><td>整体结论、严重问题、质量评分、完整问题清单</td><td>初审完成后先看这个</td></tr>
+        <tr><td><b>问题清单</b>（Excel）</td><td>一条一行，方便开会逐条讨论、记录决定</td><td>评审会现场</td></tr>
+        <tr><td><b>开会简报</b>（Word）</td><td>会议议程、各角色表态、决议模板</td><td>评审会主持</td></tr>
+        <tr><td><b>带批注的 Word</b></td><td>在原文对应位置直接看问题，像审稿一样</td><td>作者改稿时</td></tr>
+      </table></div>
+    </section>
+
+    <section id="s1">
+      <div class="sec-head"><span class="no">01</span><h2>第一次审查</h2><span class="hint">两种情况 · 按情况走</span></div>
+      <p class="lead">触发审查后，先判断是“一次审完”还是“中途中断”。两条路最后都会回到同一套“审完后”步骤。</p>
+
+      <h3>共同开始：把文件交给 AI，启动审查</h3>
+      <ol class="steps">
+        <li><b>把文件交给 AI</b>
+          <p>把需求文档发给 AI；如果有 Excel 附件，一起发。文档不用改格式，原稿保持不动。</p>
+          <div class="say"><b>你可以这样说：</b>“请审查这份需求文档，类别是需求文档。”</div>
+        </li>
+        <li><b>启动审查</b>
+          <p>对 AI 说开始审；它会分几轮检查，不需要你一直盯着。你可以去忙，回来问进度。</p>
+          <div class="say"><b>你可以这样说：</b>“继续审完，发现问题直接记录；这一段没问题也要记一下。”</div>
+          <p>你会看到：问题数量慢慢增加；AI 偶尔会说“这一段没问题，已记录”。</p>
+        </li>
+      </ol>
+
+      <h3>分支判断：这次是“一次审完”还是“中断恢复”？</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>你看到的情况</th><th>属于哪种</th><th>接下来怎么做</th></tr>
+        <tr><td>AI 一直在审、有进度</td><td><b>情况 A：一次审完</b></td><td>等它审完；可以问进度，但不要关窗口或重新开始。</td></tr>
+        <tr><td>关了窗口、AI 没反应、你主动暂停、换人接手</td><td><b>情况 B：中断恢复</b></td><td>按第 05 章恢复；有进度就继续，不要重来。</td></tr>
+        <tr><td>AI 说“记录出问题了 / 保存失败”</td><td><b>情况 B：中断 + 记录异常</b></td><td>先让 AI 检查修复，修好后再继续。</td></tr>
+        <tr><td>以前的审查记录不完整</td><td><b>情况 B：中断 + 记录不全</b></td><td>让 AI 按已有记录找出没审的部分，补审。</td></tr>
+        <tr><td>不确定现在什么情况</td><td><b>先判断</b></td><td>问 AI：“现在审到哪了？还有多少没审？”再按回答对照上面几行。</td></tr>
+        <tr><td>AI 说“审完了”</td><td><b>两种情况都到这里</b></td><td>直接进入下面的“审完后”。</td></tr>
+      </table></div>
+
+      <div class="grid g2">
+        <div class="card"><span class="tag">情况 A · 一次审完</span><b class="tt">不中断，等它审完</b><p>不要关窗口、不要重新开始；可以去做别的事，回来问进度。审完后进入下面“审完后”。</p></div>
+        <div class="card"><span class="tag warn">情况 B · 中断恢复</span><b class="tt">先恢复，再回到同一步</b><p>对 AI 说“继续上次审查，不要重来”；恢复后仍然回到下面“审完后”。详细步骤见第 05 章。</p></div>
+      </div>
+      <p>两条路最后都到“审完后”，后面的生成材料、检查、开会完全一样。</p>
+
+      <h3>审完后：两种情况都一样</h3>
+      <p>不管前面是 A 还是 B，只要审查完成，都从这里继续：生成材料 → 检查 → 开会。</p>
+      <ol class="steps">
+        <li><b>让 AI 生成初审材料</b>
+          <div class="say"><b>你可以这样说：</b>“生成初审报告、问题清单 Excel、开会简报和带批注的 Word，带质量评分。”</div>
+          <p>你会看到：结果文件夹里出现 4 个文件——审查报告、问题清单 Excel、开会简报、带批注的 Word。</p>
+        </li>
+        <li><b>检查 3 件事</b>
+          <ul class="tight">
+            <li>报告开头的结论是“通过 / 有条件通过 / 不通过”；如果是“不通过”，先看紧接着的“先看这 5 条”。</li>
+            <li>报告里的问题数量，和问题清单 Excel 的行数对得上（不算表头）。</li>
+            <li>原稿没有被改动；可以让 AI 对比一下原稿和现在是否一致。</li>
+          </ul>
+        </li>
+        <li><b>收好并准备开会</b>
+          <p>把 4 个文件发给评审组。系统自动保存的记录文件夹不用发，也不要用它当报告。</p>
+        </li>
+      </ol>
+
+      <div class="note warn"><b>如果出问题：</b>少文件、数字对不上，或者文件打不开，直接对 AI 说“重新生成初审报告和带批注的 Word”。同一版会覆盖，不会堆很多重复文件。</div>
+      <div class="note info"><b>小贴士：</b>AI 问“文档属于哪一类”时，普通需求文档选“需求文档”；如果文档主要是讲 AI 助手、智能体怎么工作，选“Agent 需求文档”。拿不准就问 AI“这份文档属于哪一类”。</div>
+    </section>
+
+    <section id="s2">
+      <div class="sec-head"><span class="no">02</span><h2>看懂报告</h2><span class="hint">先看结论，再看严重问题</span></div>
+
+      <h3>先看结论</h3>
+      <p>报告开头会给出三种结论之一：</p>
+      <div class="grid g3">
+        <div class="card"><span class="tag">通过</span><p>没有必须修改的严重问题，可以进入下一环节。</p></div>
+        <div class="card"><span class="tag warn">有条件通过</span><p>有需要修改或确认的问题，改完并确认后可以通过。</p></div>
+        <div class="card"><span class="tag warn">不通过</span><p>存在严重问题，建议先修改，再重新检查。</p></div>
+      </div>
+      <p>结论只是 AI 根据问题情况给出的参考，最终以评审会的决定为准。质量评分也只是参考，不是通过标准。</p>
+
+      <h3>接着看“先看这 5 条”</h3>
+      <p>结论下面会列出最需要优先处理的严重问题（最多 5 条），每条写清：位置在哪、问题是什么、为什么要先看。开会时先对这几条达成共识，其余问题按安排处理。</p>
+
+      <h3>再看问题清单</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>你要看什么</th><th>怎么理解</th></tr>
+        <tr><td><b>问题位置</b></td><td>问题出在哪一章、哪一句；作者能直接找到原文。</td></tr>
+        <tr><td><b>原文</b></td><td>文档里原话，方便对照。</td></tr>
+        <tr><td><b>问题说明</b></td><td>为什么这是问题；例如“没有说清楚失败时怎么办”。</td></tr>
+        <tr><td><b>修改建议</b></td><td>可执行的改法；例如“补充失败提示和重试入口”。</td></tr>
+        <tr><td><b>严重程度</b></td><td>严重问题优先处理；一般问题可以排期。</td></tr>
+      </table></div>
+
+      <h3>带批注的 Word 怎么用</h3>
+      <ul class="tight">
+        <li>打开后，问题会以批注和高亮出现在原文旁边；黄色是内容问题，青色是排版问题。</li>
+        <li>少量表格或整体结构问题，会集中写在文档开头的批注里，不逐条标在表格中。</li>
+        <li>这是给你“照着改”的副本，原稿不会被改。</li>
+      </ul>
+
+      <div class="note info"><b>“未解决”是什么意思？</b>需要修改或需要你确认的问题；已经修好的、已经记录“不改”的不算。开会时重点看“未解决”里的严重问题。</div>
+      <p>看完报告后，带着问题清单和开会简报进入下一章“报告讨论与裁决”。</p>
+    </section>
+
+    <section id="s3">
+      <div class="sec-head"><span class="no">03</span><h2>报告讨论与裁决</h2><span class="hint">逐条定：要改 / 不改 / 待定</span></div>
+      <p class="lead">报告讨论 = 用审查报告、问题清单和开会简报开会，逐条决定“要改 / 不改 / 待定”。会上只做决定，不改稿。</p>
+
+      <h3>会前准备</h3>
+      <ul class="tight">
+        <li>先看报告开头的结论和“先看这 5 条”，再打开开会简报，按简报里的顺序和时间安排开会。</li>
+        <li>打开问题清单 Excel；右边已经带好下面几个决定列，会上直接填。</li>
+        <li>把带批注的 Word 投屏或发给作者，方便对照原文。</li>
+      </ul>
+
+      <h3>问题清单自带的决定列</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>列名</th><th>怎么填</th></tr>
+        <tr><td><b>决定</b></td><td>下拉选择：要改 / 不改 / 待定。</td></tr>
+        <tr><td><b>理由</b></td><td>为什么改或为什么不改；不改必须写。</td></tr>
+        <tr><td><b>是否让AI改</b></td><td>下拉选择：想 AI 起草建议选“是”；作者自己改选“否”；不改/待定选“否”或留空。</td></tr>
+        <tr><td><b>修改意见</b></td><td>希望怎么改；不改/待定可留空。</td></tr>
+        <tr><td><b>待定负责人+期限</b></td><td>待定必填：谁负责确认、最晚什么时候给答案。</td></tr>
+      </table></div>
+
+      <h3>会上怎么定</h3>
+      <div class="grid g3">
+        <div class="card"><span class="tag">要改</span><p>这条确实要改；写清楚希望改成什么。</p></div>
+        <div class="card"><span class="tag warn">不改</span><p>这条本轮不改；必须写理由，例如“已在下一版规划”“业务上允许”。</p></div>
+        <div class="card"><span class="tag info">待定</span><p>还需要信息或等别人确认；写清楚缺什么、谁负责。</p></div>
+      </div>
+
+      <h3>会后三条去向</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>会上的决定</th><th>会后怎么走</th></tr>
+        <tr><td><b>要改</b></td><td>进入第 04 章“变更调整与复查”。</td></tr>
+        <tr><td><b>不改</b></td><td>记录理由，本轮结束；以后复盘可查。</td></tr>
+        <tr><td><b>待定</b></td><td>写清缺什么、谁负责；确认后再决定，不进入本轮修改。</td></tr>
+      </table></div>
+
+      <h3>“不改”的条目怎么记</h3>
+      <div class="say"><b>你可以这样说：</b>“把这几条‘不改’的记录一下，理由分别是……”</div>
+      <p>AI 会把这些条目标成“不改，已记录理由”。没有写理由的会被退回，补上理由再提交即可。</p>
+      <div class="note warn"><b>注意：</b>会上不要直接说“这条修好了”。修没修好，要等改完、再看一遍之后，由你逐条确认。</div>
+    </section>
+
+    <section id="s4">
+      <div class="sec-head"><span class="no">04</span><h2>变更调整与复查</h2><span class="hint">两条路，最后都要复查</span></div>
+      <p class="lead">只处理会上决定“要改”的条目；“不改”和“待定”先不动。先选一种做法（二选一），不需要两条都走；改完都进入复查。所有修改都在副本上，原稿不变。</p>
+
+      <h3>两种做法，选一种</h3>
+      <div class="grid g2">
+        <div class="card"><span class="tag">让 AI 改</span><b class="tt">适合句子、段落、验收标准</b><p>AI 会给出“修改前 / 修改后”，你逐条确认；没确认的不会改。</p></div>
+        <div class="card"><span class="tag">作者自己改</span><b class="tt">适合表格、流程图、章节结构</b><p>复制一份 Word 来改，另存为下一版（第二版或第三版）；改完让 AI 只看改动的地方。</p></div>
+      </div>
+
+      <h3>做法 A：如果让 AI 改（二选一）</h3>
+      <div class="say"><b>你可以这样说：</b>“根据会上决定要改的条目，出修改建议，不要直接改原稿；我先逐条确认。”</div>
+      <p>你会看到一份“修改建议清单”，每条都有修改前和修改后。它和初审的“问题清单”不是一回事：问题清单是发现的问题；修改建议清单是针对这些问题给出的具体改法。</p>
+      <p>你只需要逐条说：</p>
+      <ul class="tight">
+        <li>“这条接受”；</li>
+        <li>“这条不接受，理由是……”；</li>
+        <li>“这条再改一下，改成……”。</li>
+      </ul>
+      <p>你确认接受的才会写进新版本；不接受的保持原样。</p>
+
+      <h3>做法 B：如果作者自己改（二选一）</h3>
+      <ol class="steps">
+        <li><b>复制一份当前版本</b><p>第一次修改：复制初审的原稿；第二次修改：复制第二版的文件。每次都在上一版基础上复制，不要直接改原稿。</p></li>
+        <li><b>改好后另存为下一版</b><p>第一次修改存成“第二版”，第二次修改存成“第三版”；不要跳号（第二版没完成不要直接做第三版）。保存并关闭文件后再让 AI 看。</p></li>
+        <li><b>让 AI 再看一遍</b><div class="say"><b>你可以这样说：</b>“我改好了，文件是第二版（或第三版）；请再看一遍这一版，只检查改动过的地方。”</div></li>
+      </ol>
+      <p>不管你选 A 还是 B，改完都进入下面的“复查 → 出新版”；两条路不需要都走。</p>
+
+      <h3>复查时你会看到什么</h3>
+      <ul class="tight">
+        <li>AI 会说“改动了几处、复查了几处”。</li>
+        <li>然后列出一批“需要你确认”的条目；你逐条说“修好了”“还在”“打回重改”（打回重改 = 这条还没改好，退回继续改）。</li>
+        <li>有时“需要确认”的条数会比实际修改条数多；因为改了一处，AI 会把同一段的相关内容一起再看一遍。逐条确认即可，不是 AI 乱报。</li>
+      </ul>
+      <p>如果改的是表格或整体结构，AI 可能用“整体提示”的方式说明，例如“表格第 3 行需要补说明”；按提示对照原文检查即可。</p>
+
+      <h3>出新版报告</h3>
+      <div class="say"><b>你可以这样说：</b>“生成第二版报告、问题清单 Excel、开会简报和带批注的 Word；带批注的只标还没解决的。”</div>
+      <p>你会看到：结果文件夹里出现第二版的报告、问题清单 Excel、简报、带批注的 Word。初审的文件还在，不会被覆盖。</p>
+      <p>如果你在做第三版，把上面的“第二版”换成“第三版”即可。</p>
+      <p>“待定”的条目先不改；等确认后再进入下一轮。不要把它们混进本轮修改。</p>
+    </section>
+
+    <section id="s5">
+      <div class="sec-head"><span class="no">05</span><h2>中断了怎么办</h2><span class="hint">只处理情况 B · 恢复后回到审完后</span></div>
+      <p class="lead">这一章只处理第 01 章的“情况 B”。恢复并审完后，回到第 01 章的“审完后”：生成材料 → 检查 → 开会。</p>
+
+      <h3>什么情况算中断</h3>
+      <ul class="tight">
+        <li>关了电脑、换了对话窗口、AI 半天没反应；</li>
+        <li>审到一半去开会，回来接着做；</li>
+        <li>同事接手你的工作；</li>
+        <li>AI 提示“记录出问题了”或“保存失败”。</li>
+      </ul>
+
+      <h3>先判断：有没有可继续的进度？</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>你问完听到</th><th>判断</th><th>怎么做</th></tr>
+        <tr><td>还有 N 段没审</td><td>有进度</td><td>从没审完的地方继续</td></tr>
+        <tr><td>已经审完</td><td>已到“审完后”</td><td>不用再续审，直接生成材料</td></tr>
+        <tr><td>记录出问题了</td><td>有进度但记录异常</td><td>先修复，再继续</td></tr>
+        <tr><td>以前的记录不完整</td><td>无法确认</td><td>按已有记录补审没审过的部分</td></tr>
+      </table></div>
+
+      <h3>你只需要说</h3>
+      <div class="say"><b>你可以这样说：</b>“继续上次的审查，不要重新开始；先看进度，从没审完的地方接着做。”</div>
+
+      <h3>AI 会做什么</h3>
+      <ul class="tight">
+        <li>先看进度，告诉你“审到哪了、还有多少没审”。</li>
+        <li>从没审完的地方继续；每审完一段就记一下。</li>
+        <li>这一段没问题，也会记“已审”，不会跳过。</li>
+        <li>记录出问题会先修；以前的记录不完整，会按已有线索补审，没审过的会补上。</li>
+      </ul>
+
+      <h3>不要做</h3>
+      <div class="note warn">
+        <ul class="tight">
+          <li>不要说“重新审一遍”或“把进度清空重新开始”——会把已经审过的部分丢掉。</li>
+          <li>不要删系统自动生成的进度文件夹——那是继续审查的依据。</li>
+          <li>不要自己改系统保存的记录文件。</li>
+        </ul>
+      </div>
+
+      <h3>三种特殊情况</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>你会听到</th><th>你只需要说</th></tr>
+        <tr><td>“这一段没问题”</td><td>“这段没问题，记一下已审。”</td></tr>
+        <tr><td>“记录出问题了 / 保存失败”</td><td>“先检查再修复，修好后继续。”</td></tr>
+        <tr><td>“以前的记录不完整”</td><td>“按已有记录补审没审过的部分。”</td></tr>
+      </table></div>
+
+      <h3>怎么确认续审成功</h3>
+      <div class="say"><b>你可以这样问：</b>“现在审到哪了？还有多少没审？”</div>
+      <p>审完的数量应该比中断前多，没审的应该变少。如果数字倒退，马上说“停，按已有进度继续，不要重来”。</p>
+      <p>恢复并审完后，回到第 01 章的“审完后”：生成材料 → 检查 → 开会。不要重新走一遍前面的步骤。</p>
+    </section>
+
+    <section id="s6">
+      <div class="sec-head"><span class="no">06</span><h2>版本与文件</h2><span class="hint">一版一版来，不要跳号</span></div>
+
+      <h3>版本怎么叫</h3>
+      <div class="tbl-wrap"><table>
+        <tr><th>阶段</th><th>叫什么</th><th>说明</th></tr>
+        <tr><td>第一次审查</td><td>初审</td><td>最初的问题报告</td></tr>
+        <tr><td>第一次修改后</td><td>第二版（v2）</td><td>改完并复查后的新版</td></tr>
+        <tr><td>第二次修改后</td><td>第三版（v3）</td><td>继续改完并复查后的新版</td></tr>
+      </table></div>
+      <p>不能跳号：第二版没完成，不能直接叫第五版；AI 会拒绝并提醒你按顺序来。</p>
+      <p>版本不是固定只有三版：复查后如果还有“要改”的条目，就继续下一版；没有要改的就交付。</p>
+
+      <h3>文件放在哪</h3>
+      <p>结果文件夹 → 文档名 → 初审 / 第二版 / 第三版。每个版本里都有：</p>
+      <ul class="tight">
+        <li>审查报告（Word）；</li>
+        <li>问题清单（Excel）；</li>
+        <li>开会简报（Word）；</li>
+        <li>带批注的 Word；</li>
+        <li>第二版、第三版还会有“改了什么、怎么改的、改得怎样”的记录。</li>
+      </ul>
+      <p>同一份文档重新初审时，旧材料会自动留底，不会和新结果混在一起。</p>
+      <p>临时工作文件夹可以放心删除，所有材料都在『审核结果』对应的版次文件夹里。</p>
+
+      <h3>哪些不能删</h3>
+      <div class="note warn"><b>不要删：</b>『审核结果』里的初审文件夹、各版本的报告和问题清单、每版里的确认记录。删了以后就查不到“当时为什么这么定”。</div>
+
+      <h3>你的决定记录在哪</h3>
+      <p>每个版本里都有一份“确认记录”，保存了谁确认了哪些条目、哪些条目不改以及理由。以后复盘或交接时，看这份记录即可。</p>
+    </section>
+
+    <section id="s7">
+      <div class="sec-head"><span class="no">07</span><h2>常见问题</h2><span class="hint">用大白话回答</span></div>
+
+      <details class="fold"><summary>我一定要记操作步骤吗？</summary><div class="body"><p>不用。你只需要把手册里的“你可以这样说”发给 AI；更深入的技术操作由技术同事处理。</p></div></details>
+      <details class="fold"><summary>中断后为什么不能重新审一遍？</summary><div class="body"><p>重新审会把已经完成的进度清空，之前审过的部分要重来。正确做法是让 AI 先看进度，从没审完的地方接着做。</p></div></details>
+      <details class="fold"><summary>原稿会被 AI 改掉吗？</summary><div class="body"><p>不会。AI 改的是复制出来的新版本，原稿保持只读。你可以让 AI 在开始和结束时对比原稿是否一致。</p></div></details>
+      <details class="fold"><summary>报告里的问题和带批注的 Word 数量对不上？</summary><div class="body"><p>带批注的 Word 只标能精确定位到句子的内容；少量表格或整体结构问题会集中写在文档开头，所以数量可能略少，属正常。</p></div></details>
+      <details class="fold"><summary>为什么“需要确认”的条目比修改条数多？</summary><div class="body"><p>改动一段后，同一段里的其他问题也会被带出来。逐条确认“修好了 / 还在”即可，不是 AI 乱报。</p></div></details>
+      <details class="fold"><summary>AI 说“不能跳版”怎么办？</summary><div class="body"><p>按顺序来：初审、第二版、第三版。告诉 AI“用当前最新版本的下一版”，不要直接叫第五版。</p></div></details>
+      <details class="fold"><summary>为什么“不改”会被退回？</summary><div class="body"><p>“不改”必须写理由，例如“已在下一版规划”“业务上允许”。补上理由再提交即可。</p></div></details>
+      <details class="fold"><summary>我能只审一部分先给领导看吗？</summary><div class="body"><p>这是特殊情况，不是常规流程。可以生成“部分报告”救急，但正式交付要等全部审完；部分报告不能当最终版。</p></div></details>
+      <details class="fold"><summary>报告里的“未解决”是什么？</summary><div class="body"><p>需要修改或需要你确认的问题；已经修好的、已经记录“不改”的不算。开会时重点看“未解决”里的严重问题。</p></div></details>
+      <details class="fold"><summary>我需要会做表格计算吗？</summary><div class="body"><p>不需要。问题清单右边已带好决定列，按下拉选择和文字填写即可，没有任何计算。</p></div></details>
+      <details class="fold"><summary>文档打不开、提示加密怎么办？</summary><div class="body"><p>先自己用 Word 打开这份文档，看是否要输密码、是否提示修复；把密码去掉重新保存，再发给 AI 审查。如果自己的 Word 也打不开，把文件截图发给技术同事，不要反复重试。</p></div></details>
+    </section>
+
+    <section id="s8">
+      <div class="sec-head"><span class="no">08</span><h2>需要技术帮助</h2><span class="hint">什么时候找技术同事</span></div>
+      <p>遇到以下情况，把截图、文档名和大致操作时间发给技术同事：</p>
+      <ul class="tight">
+        <li>AI 一直没反应，或怎么问都无法继续；</li>
+        <li>文件打不开、报告生成失败；</li>
+        <li>系统提示“记录损坏”“保存失败”等你看不懂的提示；</li>
+        <li>需要把审查接到公司其他系统里。</li>
+      </ul>
+      <div class="note info"><b>技术内容在哪：</b>更深入的技术内容统一放在专门的技术文档里，由技术同事阅读；普通用户不需要看。遇到技术问题，把截图、文档名和大致操作时间发给技术同事即可。</div>
+      <p><a href="docs/technical-manual.md">打开技术手册（仅供技术同事）</a></p>
+      <p>如果你只是想继续审查、看报告或确认修改，回到上面的第 01–06 章即可，不需要技术同事介入。</p>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>需求文档审查 · 用户手册（非技术版）</span>
+    <span>技术问题请交给技术同事；<a href="docs/technical-manual.md">技术文档仅供他们参考</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

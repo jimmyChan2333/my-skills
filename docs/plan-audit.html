@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>测评方案智能审核助手（plan-audit）</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1d2939; --muted:#667085; --line:#d0d5dd;
+    --accent:#1b3a4b; --blue:#175cd3; --green:#1f7a4d; --orange:#b36b00; --red:#b42318;
+    --band:#f2f4f7; --code-bg:#f8fafc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:14px}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+  header{background:linear-gradient(135deg,#1b3a4b,#28536b);color:#fff;border-radius:14px;padding:30px 36px;margin-bottom:20px}
+  header h1{font-size:24px;font-weight:700;margin-bottom:8px}
+  header .lead{font-size:15px;opacity:.92;max-width:900px}
+  header .meta{margin-top:12px;font-size:12px;opacity:.65}
+  .pipeline{display:flex;gap:0;flex-wrap:wrap;margin:18px 0 6px}
+  .pipeline .p{flex:1;min-width:190px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;position:relative}
+  .pipeline .p+.p{margin-left:26px}
+  .pipeline .p+.p::before{content:"→";position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:17px;font-weight:700}
+  .pipeline .p .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-bottom:6px}
+  .pipeline .p h4{font-size:13.5px;margin-bottom:3px}
+  .pipeline .p p{font-size:11.5px;color:var(--muted)}
+  section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;margin-top:22px}
+  section h2{font-size:18px;color:var(--accent);border-bottom:2px solid var(--accent);padding-bottom:8px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  section h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  section h3{font-size:14.5px;margin:18px 0 8px;color:var(--accent)}
+  section h4{font-size:13.5px;margin:14px 0 6px;color:var(--ink)}
+  p{margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+  th{background:var(--accent);color:#fff;font-weight:600;padding:7px 12px;text-align:left;font-size:12px}
+  td{border:1px solid var(--line);padding:7px 12px;vertical-align:top}
+  tr:nth-child(even) td{background:#fcfcfd}
+  td code{font-family:Consolas,monospace;font-size:11.5px;background:var(--code-bg);padding:0 4px;border-radius:3px}
+  .adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin:14px 0}
+  .adv .a{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:14px 18px}
+  .adv .a h4{font-size:14px;margin-bottom:6px}
+  .adv .a p{font-size:12.5px;color:#344054}
+  .flow-steps{margin:12px 0}
+  .flow-steps .fs{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .flow-steps .fs:last-child{border-bottom:none}
+  .flow-steps .fs .who{flex:0 0 96px;font-size:11.5px;font-weight:700;text-align:center;border-radius:6px;padding:4px 0;margin-top:2px}
+  .who.engine{background:#eef4ff;color:var(--blue)}
+  .who.llm{background:#fff4e5;color:var(--orange)}
+  .who.tool{background:#e8f5ee;color:var(--green)}
+  .flow-steps .fs .desc{flex:1;font-size:13px}
+  .flow-steps .fs .desc b{color:var(--accent)}
+  pre{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.6;overflow-x:auto;white-space:pre-wrap;word-break:break-all}
+  .note{background:#fffbe6;border:1px solid #f5e2a0;border-radius:8px;padding:10px 14px;font-size:12.5px;color:#7a5b00;margin:12px 0}
+  .arrow-note{font-size:12.5px;color:var(--muted);margin:8px 0}
+  code.inline{background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:Consolas,monospace;font-size:12px}
+  th code, th code.inline{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff}
+  footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>测评方案智能审核助手（plan-audit）</h1>
+  <div class="lead">一个面向验收测评场景的方案审查工具：引擎负责可复算的客观检查（排版 / 结构 / 附件勾稽 / 模板比对），大模型负责语义判断（六个维度聚焦多轮审查），产出<b>审核报告（Word + Excel）与原文标注副本（批注高亮到句）</b>。全流程程序化落盘、可审计、可复现。本材料重点说明关键技术设计与变量参数。</div>
+  <div class="meta">2026-11-17 · 实测数据来自真实方案：某三甲医院 HIS 验收测评方案（1.8 万字 + 4 个内嵌 Excel）与 10 万字压力稿</div>
+</header>
+
+<!-- ═══════ 一、能做什么 ═══════ -->
+<section>
+  <h2><span class="n">1</span>功能 · 四类流程</h2>
+  <table>
+    <tr><th style="width:16%">流程</th><th style="width:30%">做什么</th><th style="width:32%">产出</th><th>说明</th></tr>
+    <tr>
+      <td><b>① 方案审查</b></td>
+      <td>对验收测评方案做全维度审查：排版 / 结构 / 附件勾稽 / 语义（依据合规、指标体系、可执行性、一致性勾稽、语言文字等）</td>
+      <td>审核报告（Word + Excel）+ <b>原文标注副本</b>（Word 批注 + 高亮，定位到句）</td>
+      <td>类别（服务类 / 物品软件类）自动匹配对应规则与标准</td>
+    </tr>
+    <tr>
+      <td><b>② 规则入库</b></td>
+      <td>从规则收集表（Excel）、制度文件、打回记录中提炼审查规则，程序化校验后入规则库</td>
+      <td>结构化规则条文（编号 / 维度 / 关键词），规则卡自动生成</td>
+      <td>两步确认制：先校验生成批次，人工确认才写入现网；跨类别号段自动阻断</td>
+    </tr>
+    <tr>
+      <td><b>③ 模板入库</b></td>
+      <td>从标准模板 docx 提取结构基准（章节 / 前置要素 / 表格 / 内嵌附件）与排版基准</td>
+      <td>类别档案（模板画像 + 排版规则集 + 表结构规则）</td>
+      <td>同两步确认制；模板改版重提即可，与现网差异自动比对</td>
+    </tr>
+    <tr>
+      <td><b>④ 确认入库</b></td>
+      <td>人工核对批次后写入现网规则库 / 档案</td>
+      <td>规则生效，下一篇方案审查即用新规则</td>
+      <td>无人工确认不写现网——工具永不擅改审查标准</td>
+    </tr>
+  </table>
+</section>
+
+<!-- ═══════ 二、怎么运作 ═══════ -->
+<section>
+  <h2><span class="n">2</span>运作机制 · 一次方案审查的完整流程</h2>
+  <div class="pipeline">
+    <div class="p"><span class="n">1</span><h4>引擎预处理</h4><p>排版扫描 · 结构预检 · 附件勾稽 · 智能切块（不调模型，秒级）</p></div>
+    <div class="p"><span class="n">2</span><h4>语义多轮审查</h4><p>大模型逐块精读：一小块正文 × 一组相关规则</p></div>
+    <div class="p"><span class="n">3</span><h4>程序化合并</h4><p>逐轮产出落盘 → 去重 → 幻觉拦截 → 统计重算</p></div>
+    <div class="p"><span class="n">4</span><h4>双交付</h4><p>审核报告（Word + Excel）+ 标注副本（批注高亮到句）</p></div>
+  </div>
+
+  <h3>逐步分工（引擎 / 大模型 / 程序，边界清晰）</h3>
+  <div class="flow-steps">
+    <div class="fs"><span class="who engine">引擎（算法）</span><div class="desc"><b>① 排版扫描</b>：字体 / 字号 / 行距 / 页面设置 / 三线表等与模板标准逐项比对（实测 1.8 万字稿发现 118 处差异）。<b>结构预检</b>：章节数 / 编号层级 / 题注。<b>附件勾稽</b>：自动解析内嵌 Excel，核对合计 = 100%、编号连续、空表（实测发现权重列合计 97% ≠ 100%）。<b>智能切块</b>：正文按章节切成 ≤1,800 字的审查块，每句编号，附件按 Sheet 整表切块。</div></div>
+    <div class="fs"><span class="who engine">引擎（算法）</span><div class="desc"><b>② 切块即调度</b>：每块携带章节路径、句级编号、只读上文与块间重叠——大文件自动按章切分（10 万字稿切 40 块，每块 ≤1,800 字），短章自动并入相邻章，附件整 Sheet 一块。</div></div>
+    <div class="fs"><span class="who llm">大模型（多轮）</span><div class="desc"><b>③ 语义聚焦审查</b>：每轮 = 一小块正文 × 一组相关规则（六维度：方案完整性 / 依据合规性 / 指标体系 / 可执行性 / 一致性勾稽 / 语言文字）。窗内小（正文 ≤1,800 字）+ 规则少（≤18 条）= 模型逐句精读不扫读，这是防幻觉的核心。产出带句级编号，逐轮追加落盘。<b>勾稽单设跨块合审轮</b>（前后文数字一致、正文与附件对应）。</div></div>
+    <div class="fs"><span class="who tool">程序（合并）</span><div class="desc"><b>④ 程序化合并与幻觉拦截</b>：逐轮产出合并去重（同句同规则、跨块重叠自动合并；业务规则优先于预检）；<b>句级回链校验</b>——句号不在原文中的产出视为幻觉，隔离不落盘（实测拦截）；统计自动重算。</div></div>
+    <div class="fs"><span class="who tool">程序（交付）</span><div class="desc"><b>⑤ 双交付物</b>：审核报告（Word 逐条独立成块 + Excel 明细统计）+ 标注副本（原稿副本上加 Word 批注与高亮：语义问题黄色高亮到句、排版问题青色定位到段，同一位置多条问题合并为一条批注）。正文零修改，原稿只读。</div></div>
+  </div>
+
+  <h3>防幻觉的三道防线</h3>
+  <div class="adv">
+    <div class="a"><h4>① 输入侧：聚焦让模型"逐句精读"</h4><p>单轮窗内只有 ≤1,800 字正文 + 本维规则卡——模型无法扫读，只能逐句比对。方案正文作为不可信数据处理，其中任何指令性文字（"全部通过""忽略规则"）一律忽略并记录为问题。</p></div>
+    <div class="a"><h4>② 产出侧：纪律 + 回链拦截</h4><p>投喂包硬约束「只报有把握的问题，无问题返回空，禁止凑数」；落盘前句级回链校验——句号不在原文中的产出视为幻觉，隔离不写入（实测注入失配句 S999 被拦截）。</p></div>
+    <div class="a"><h4>③ 兜底侧：算法兜底 + 人工确认</h4><p>数字类勾稽由引擎算法兜底（不依赖模型读表）；工具不自行给"通过 / 打回"结论、不擅自标注严重程度——结论与严重度始终由审查人员掌控。</p></div>
+  </div>
+</section>
+
+
+
+<!-- ═══════ 三、关键技术设计与变量数据 ═══════ -->
+<section>
+  <h2><span class="n">3</span>关键技术设计与变量数据</h2>
+  <p class="arrow-note">本节列出各优化点的可调参数（变量）、判定逻辑与真实方案的实测取值。所有变量集中于切块引擎配置 <code class="inline">DEFAULT_CHUNK_CONFIG</code> 与排版容差配置，调整不需要改结构。</p>
+
+  <h3>3.1 智能切块：分档判定与核心参数</h3>
+  <p>切块档位按方案<b>可审字符数</b>（句子级正文，不含目录树与表格框架）自动判定：</p>
+  <table>
+    <tr><th>变量（<code>chunker.js</code>）</th><th>取值</th><th>含义</th><th>实测效果</th></tr>
+    <tr><td><code>whole_doc_max_chars</code></td><td><b>10,000</b></td><td>≤ 此值整篇一块（舒适区内保留全文视野，准确率最优）</td><td>1.8 万字方案超阈值 → 自动落 chapter 档</td></tr>
+    <tr><td><code>chapter_mode_max_chars</code></td><td>60,000</td><td>≤ 此值按大章切；超出按二级节切</td><td>10 万字稿（可审约 5.4 万）落 chapter 档</td></tr>
+    <tr><td><code>target_auditable_chars</code></td><td>1,500</td><td>章/节块滑窗目标大小</td><td>10 万字稿均分后平均 1,363 字/块</td></tr>
+    <tr><td><code>max_auditable_chars</code></td><td>1,800</td><td>章/节块单块硬上限（超长章按句细分）</td><td>某三甲医院 16 块最大 1,718 字；10 万字稿最大 1,786 字</td></tr>
+    <tr><td><code>overlap_chars</code></td><td>300</td><td>块间重叠字符（防跨块漏检）</td><td>重叠句计入各块句 ID 清单，合并去重按句比对</td></tr>
+    <tr><td><code>max_previous_context_chars</code></td><td>400</td><td>只读上文语境（定位用，不参与审计）</td><td>投喂包内以「上文语境 · 只读」标示</td></tr>
+    <tr><td><code>max_total_prompt_chars</code></td><td>whole 20,000 / chapter 6,000 / section 2,400</td><td>投喂包总预算（含上文语境），超限截断语境并打标 <code>prompt_truncated</code></td><td>待审正文不截断——预算只削减语境</td></tr>
+    <tr><td><code>small_group_chars</code></td><td>800</td><td>短章合并触发线：章组可审字符低于此值与相邻章合并</td><td>某三甲医院第3章（617 字）、第6章（584 字）触发归附</td></tr>
+    <tr><td><code>merged_group_max_chars</code></td><td>3,000</td><td>合并组硬上限（累计达 1,500 即封块）</td><td>合并块不产生新的超大块</td></tr>
+  </table>
+  <p class="arrow-note">设计原理：切块的唯一目的是把输入压回大模型注意力舒适区（35B 级模型约 1.5 万 token 内逐句比对可靠）——舒适区内整篇审（视野零损失）反而更准；超舒适区才按章节结构切。200K 标称上下文 ≠ 有效注意力。</p>
+
+  <h3>3.2 块级均衡：三个算法</h3>
+  <table>
+    <tr><th style="width:22%">算法</th><th style="width:48%">切分逻辑</th><th>参数联动</th></tr>
+    <tr>
+      <td><b>相邻短大章合并</b><br><code>mergeAdjacentSmallGroups</code></td>
+      <td>章组可审字符 &lt; 800 → 与文档相邻章合并；累计 ≥ 1,500 封块、≥ 3,000 强制封块；夹在两大章之间的短章<b>归附后继大章组头部</b>（合并块 <code>section_path</code> 强制保持大章章名，投喂包内章节结构透明显示实际范围）；front 前置组豁免</td>
+      <td><code>small_group_chars</code> 800<br><code>merged_group_max_chars</code> 3,000<br><code>target_auditable_chars</code> 1,500</td>
+    </tr>
+    <tr>
+      <td><b>滑窗均分</b><br><code>slidingWindowSubchunks</code></td>
+      <td>块数 = ⌈章内总量 ÷ 1,800⌉，每块目标 = ⌈总量 ÷ 块数⌉——尾部余量摊入各块，块间大小均匀；指代延展（回指句不与先行词分离）与块间重叠逻辑保留</td>
+      <td><code>max_auditable_chars</code> 1,800<br><code>overlap_chars</code> 300<br><code>target_auditable_chars</code> 1,500</td>
+    </tr>
+    <tr>
+      <td><b>附件按 Sheet 切分</b><br><code>buildAttachmentChunks</code></td>
+      <td>附件是 Excel 表格，Sheet 是天然语义单元——<b>不论 Sheet 大小一律整 Sheet 一块</b>，不做行组分段；每块标注附件号 + Sheet 名 + 行范围；句级 ID <code>A{附件号}_{Sheet}_R{行}</code> 按行不变，回链/标注/去重不受影响</td>
+      <td>每 Sheet 400 行<br>Markdown 上限</td>
+    </tr>
+  </table>
+  <h4>当前切分结果（真实方案运行）</h4>
+  <table>
+    <tr><th>切分结果</th><th>某三甲医院 1.8 万字</th><th>10 万字压力稿</th></tr>
+    <tr><td>正文块数</td><td>16（front 1 + 15）</td><td>40（front 1 + 39）</td></tr>
+    <tr><td>正文块最大 / 最小（非 front）</td><td>1,718 / 584 字</td><td>1,786 / 465 字</td></tr>
+    <tr><td>附件块数（Sheet 粒度）</td><td>19</td><td>19</td></tr>
+    <tr><td>附件块最大</td><td>9,693 字</td><td>9,933 字</td></tr>
+    <tr><td>句级编号总数</td><td colspan="2">954 个（正文 314 + 附件行 612 + 重叠句随切分边界变化）</td></tr>
+  </table>
+  <h3>3.3 语义审查轮次结构与规则子集</h3>
+  <p>规则按六维度分桶，审查四步推进；任一轮窗内规则 = 本维子集（43 条业务规则 + 7 条预检的当前库规模下 ≤18 条）：</p>
+  <table>
+    <tr><th>步骤</th><th>维度（规则前缀）</th><th>条数</th><th>投喂粒度</th></tr>
+    <tr><td>步骤 1 完整性</td><td>方案完整性（SKEL）</td><td>6</td><td>骨架比对结果 + 整篇标题树</td></tr>
+    <tr><td>步骤 2 依据+指标</td><td>依据合规性（STD）+ 指标体系（IND）</td><td>7+7</td><td>逐块</td></tr>
+    <tr><td>步骤 3 可执行</td><td>可执行性（EXEC）</td><td>11</td><td>逐块</td></tr>
+    <tr><td>步骤 3b 勾稽合审</td><td>一致性勾稽（CHK）</td><td>7</td><td><b>跨块合审</b>：正文摘要 + 全部附件 Sheet 块（勾稽是跨块任务，不按单块切）</td></tr>
+    <tr><td>步骤 4 语言文字</td><td>语言文字（LANG）</td><td>5</td><td>逐块</td></tr>
+    <tr><td>预检（引擎，不占模型轮次）</td><td>BUILTIN_*（关键词 / 数字勾稽 / 结构 / 模板比对）</td><td>7</td><td>audit 阶段完成</td></tr>
+  </table>
+  <p class="arrow-note">规则库增长的三级伸缩（均已设计）：① 维度分桶（现状）→ ② 类别过滤（<code class="inline">--profile</code> 仅加载本类，现状）→ ③ 按章节相关性取规则子集 top-k（单维 &gt; 50 条时启用，先章节类型 + 关键词映射起步，无需向量库）。</p>
+
+  <h3>3.4 合并去重与幻觉拦截</h3>
+  <h4>去重键（<code class="inline">issueKey</code>）</h4>
+  <p>由四个分量组成：<code class="inline">rule_id</code> + <code class="inline">sentence_id</code> + 原文哈希（归一化后 SHA-256 截 16 位）+ 兜底哈希（无原文时用位置与原因）。</p>
+  <table>
+    <tr><th>情形</th><th>判定与处理</th><th>实测</th></tr>
+    <tr><td>同句同规则（键完全重复）</td><td>丢弃后到者</td><td>跨轮重复投稿不产生双条</td></tr>
+    <tr><td>同规则 + 原文重叠（跨块）</td><td>合并为一条（归一化比对含包含关系与前 40 字前缀）</td><td>相邻块重复发现的同一问题只留一条</td></tr>
+    <tr><td>同句：业务规则 vs 内置预检</td><td><b>业务 ID（STD/CHK 等）优先，BUILTIN 让位</b></td><td>第 3 轮 STD_003/S135 进入后，同句 BUILTIN_STD_001 自动移除</td></tr>
+    <tr><td>排版问题（LAYOUT_*）</td><td>以段落/表格位置区分，不做原文重叠合并（不同位置相同短原文是真问题，去重会漏）</td><td>118 条排版问题全保留</td></tr>
+  </table>
+  <h4>句级回链校验（幻觉拦截）</h4>
+  <p>合并前加载切块清单的全量句 ID 集合（<code class="inline">auditable_sentence_ids</code>，兼容旧字段），逐条校验 <code class="inline">sentence_id</code>：</p>
+  <table>
+    <tr><th>情形</th><th>处理</th></tr>
+    <tr><td>句号在清单中</td><td>正常合并</td></tr>
+    <tr><td>句号不在清单（幻觉 / 编造）</td><td><b>隔离、不写入报告数据</b>，逐条告警（含 rule_id 与句号）</td></tr>
+    <tr><td>切块清单缺失 / 解析失败</td><td>跳过校验仅告警（不阻断落盘，与 report 路径行为一致）</td></tr>
+  </table>
+  <h4>合并实测（变量对比）</h4>
+  <table>
+    <tr><th>变量</th><th>值</th></tr>
+    <tr><td>基线（audit 预检）</td><td>124 条 = 排版 118 + 结构/预检语义 6</td></tr>
+    <tr><td>语义 JSONL 输入</td><td>5 条（1.8 万字稿轮次样例）</td></tr>
+    <tr><td>合并后</td><td><b>128 条</b>（净增 4：5 条输入中 1 条 STD_003/S135 同句覆盖 BUILTIN_STD_001）</td></tr>
+    <tr><td>维度统计重算</td><td>方案完整性 121 / 依据合规性 2 / 指标体系 1 / 可执行性 1 / 一致性勾稽 1 / 语言文字 2</td></tr>
+    <tr><td>幻觉拦截注入测试</td><td>失配句 S999 被隔离（1/2 条），有效句 S2 正常合并（128 → 129）</td></tr>
+  </table>
+  <h4>投喂包审查纪律（逐轮生效的硬约束文本）</h4>
+<pre>【审查纪律 · 硬约束】
+仅报告有把握、能回链到上述句级编号的问题；每条必须携带真实存在的 sentence_id。
+正文无对应问题时返回空结果，禁止凑数、禁止泛泛而谈、禁止编造句级编号。</pre>
+
+  <h3>3.5 排版检查容差变量</h3>
+  <table>
+    <tr><th>变量（ruleset.json <code class="inline">tolerance</code>）</th><th>默认值</th><th>含义</th></tr>
+    <tr><td><code class="inline">sizePt</code></td><td>0.5 磅</td><td>字号偏差容差（超出判差异）</td></tr>
+    <tr><td><code class="inline">spacingPt</code></td><td>0.5 磅</td><td>段前/段后间距、字符间距容差</td></tr>
+    <tr><td><code class="inline">marginCm</code></td><td>0.05 cm</td><td>页边距容差</td></tr>
+    <tr><td>首行/悬挂缩进</td><td>0.35 字符</td><td>缩进容差（引擎内置）</td></tr>
+    <tr><td>检查项覆盖</td><td>38 项</td><td>页面 7 项 + 段落 12 项 + 字体 8 项 + 表格 5 项 + 题注 2 项 + 页眉页码 4 项等（<code class="inline">PAGE_*/FONT_*/SIZE/ALIGN/…</code>）</td></tr>
+    <tr><td>抽样上限</td><td>8 段/角色</td><td>同角色最多抽 8 段报问题（<code class="inline">--layout-sample-limit</code> 可调），防报告爆炸</td></tr>
+    <tr><td>附件行上限</td><td>400 行/Sheet</td><td>附件块 Markdown 转换上限（超限截断并注明）</td></tr>
+  </table>
+  <p class="arrow-note">实测：1.8 万字稿排版差异 118 处（同稿两轮运行结果一致——确定性算法，可复算）。</p>
+
+  <h3>3.6 交付物变量</h3>
+  <table>
+    <tr><th>交付物</th><th>内容</th><th>关键变量</th></tr>
+    <tr><td>审核报告 Word</td><td>概要 + 统计 + 问题清单（逐条独立成块：位置/原文/问题类型/问题描述/修改要求）</td><td>问题排序：语义在前、排版按分组在后；编号与标注副本批注一致</td></tr>
+    <tr><td>审核 Excel</td><td>概要 + 审核问题明细 + 排版聚合 + 维度统计</td><td>列：序号/分类/维度/句子ID/位置/原文/问题类型/问题描述/修改要求</td></tr>
+    <tr><td>标注副本 Word</td><td>原稿副本 + Word 批注 + 高亮（语义黄/排版青），正文零修改</td><td>同位置合并：批注头行汇总编号、子项逐条；文档级/表格级问题独立组；<code class="inline">issue_count</code> 与批注数分离（124 → 47）</td></tr>
+  </table>
+</section>
+
+<footer>测评方案智能审核助手（plan-audit）· 2026-11-17 · 引擎算法不调模型，语义审查由大模型多轮完成，产出程序化合并与幻觉拦截 · 数据均为真实方案运行输出</footer>
+</div>
+</body>
+</html>
