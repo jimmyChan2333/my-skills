@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>稿件审核助手（manuscript-audit）· 功能说明</title>
+<title>稿件审核助手（manuscript-audit）· 功能与技术说明</title>
 <style>
   :root{
     --bg:#f5f6f3; --card:#fffefb; --ink:#1f2a26; --muted:#65706a; --line:#dde3dd;
@@ -18,12 +18,13 @@
   header.hero{background:linear-gradient(135deg,#2f5d50 0%,#23483d 55%,#1b3a33 100%);color:#f4f8f5;border-radius:18px;padding:40px 44px 34px;box-shadow:var(--shadow)}
   .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#bcd6ca;margin-bottom:12px}
   header.hero h1{font-size:30px;line-height:1.35;margin-bottom:10px}
-  header.hero .lead{font-size:15.5px;color:#d8e6de;max-width:820px}
+  header.hero .lead{font-size:15.5px;color:#d8e6de;max-width:860px}
   header.hero .meta{margin-top:16px;font-size:12.5px;color:#b9cec4}
   section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 30px;margin-top:20px;box-shadow:var(--shadow)}
   section h2{font-size:19px;color:var(--brand-hi);border-bottom:2px solid var(--brand);padding-bottom:8px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
   section h2 .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-  section h3{font-size:15px;margin:18px 0 8px;color:var(--brand-hi)}
+  section h3{font-size:15px;margin:20px 0 8px;color:var(--brand-hi)}
+  section h4{font-size:14px;margin:14px 0 6px}
   p{margin:7px 0}
   table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
   th{background:var(--brand);color:#fff;font-weight:600;padding:8px 12px;text-align:left;font-size:12.5px}
@@ -36,12 +37,17 @@
   .card b{display:block;margin-bottom:4px;font-size:14.5px;color:var(--brand-hi)}
   .card span{font-size:13px;color:var(--muted)}
   .note{background:#fffbe6;border:1px solid #f0e0ad;border-radius:10px;padding:11px 15px;font-size:13px;color:#6e5410;margin:12px 0}
-  .steps{counter-reset:step;list-style:none;padding:0;margin:12px 0}
+  .steps{counter-reset:step;list-style:none;padding:0;margin:14px 0}
   .steps>li{counter-increment:step;position:relative;padding:0 0 18px 42px;border-left:2px solid var(--line);margin-left:14px}
   .steps>li:last-child{border-left-color:transparent;padding-bottom:0}
   .steps>li::before{content:counter(step);position:absolute;left:-14px;top:0;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
   .steps>li b{display:block;margin-bottom:2px;font-size:14.5px}
   .steps>li p{margin:2px 0;color:#4a554f;font-size:13.5px}
+  .pipeline{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+  .pipeline .p{flex:1;min-width:180px;background:var(--brand-soft);border:1px solid #cadbd2;border-radius:10px;padding:12px 15px}
+  .pipeline .p .n{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;margin-bottom:5px}
+  .pipeline .p h4{font-size:13.5px;margin-bottom:2px}
+  .pipeline .p p{font-size:12px;color:var(--muted);margin:0}
   footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
   @media (max-width:720px){header.hero{padding:28px 22px}header.hero h1{font-size:24px}section{padding:20px 18px}}
 </style>
@@ -53,64 +59,156 @@
 <header class="hero">
   <div class="eyebrow">Manuscript Audit · 稿件审核</div>
   <h1>稿件审核助手（manuscript-audit）</h1>
-  <p class="lead">面向投稿稿件审核场景：审查 Word / Markdown 稿件的合规、表达与明显数据矛盾，输出改稿审核报告与原文标注副本。只出报告、不改原稿；规则与排版标准支持两步入库，确认后才生效。</p>
+  <p class="lead">面向投稿稿件审核场景：审查 Word / Markdown 稿件的合规、表达与明显数据矛盾，输出改稿审核报告与原文标注副本。只出报告、不改原稿；规则与排版标准支持两步入库，人工确认后才生效。本文重点说明流程分工、切块与审查参数、落盘与合并机制。</p>
   <div class="meta">流程 A 审查 · E1s 语义规则入库 · E1l 排版规则入库 · E2 确认入库 · 不联网，脚本不调用模型</div>
 </header>
 
 <section>
-  <h2><span class="n">1</span>四类流程</h2>
+  <h2><span class="n">1</span>功能 · 四类流程</h2>
   <table>
-    <tr><th style="width:22%">流程</th><th style="width:36%">说什么</th><th>实际做什么</th></tr>
-    <tr><td><b>A · 审查</b></td><td>「稿件审核」「出审核报告」</td><td>预处理、结构预检与切块 → 分维加载规则做语义审查 → 合并去重 → 终稿报告 + 标注副本</td></tr>
-    <tr><td><b>E1s · 语义规则入库</b></td><td>「规则入库」</td><td>从规则收集表提炼待审规则并检查，<b>不写现网</b></td></tr>
-    <tr><td><b>E1l · 排版规则入库</b></td><td>「排版规则入库」</td><td>从排版样例 / 排版收集表生成预览，<b>不写现网</b></td></tr>
-    <tr><td><b>E2 · 确认入库</b></td><td>「确认入库」「规则生效」</td><td>人工核对后写入规则库或晋升排版规则集，刷新索引</td></tr>
+    <tr><th style="width:15%">流程</th><th style="width:30%">做什么</th><th style="width:30%">产出</th><th>说明</th></tr>
+    <tr><td><b>① 稿件审查 A</b></td><td>预处理与结构预检 → 按篇幅切块 → 分维语义审查 → 程序合并 → 终稿</td><td>审核报告（Word + Excel）+ <b>原文标注副本</b>（批注 + 高亮到句）</td><td>只出报告，不改投稿原稿；排版检查为可选实验功能，默认关闭</td></tr>
+    <tr><td><b>② 规则入库 E1s</b></td><td>从规则收集表提炼语义规则，按拆条提示拆分并校验</td><td>待审规则稿 + 入库检查报告</td><td>不写现网；有阻断须先改待审稿</td></tr>
+    <tr><td><b>③ 排版规则入库 E1l</b></td><td>从排版样例 docx 或排版收集表提取版式基准</td><td>排版预览说明 + 预览目录</td><td>不写现网；空占位预览默认拒写</td></tr>
+    <tr><td><b>④ 确认入库 E2</b></td><td>人工核对批次后写入现网规则库 / 晋升排版规则集</td><td>规则生效，下一篇审查即用新规则</td><td>唯一写现网的入口；语义与排版可同批或分批</td></tr>
   </table>
+  <h3>语义审查的五个维度</h3>
+  <table>
+    <tr><th style="width:26%">维度</th><th style="width:22%">规则前缀</th><th>典型内容</th></tr>
+    <tr><td>结构格式性</td><td><code>STRUCT_</code></td><td>章节完整性、编号层级、题注与前置要素</td></tr>
+    <tr><td>制度合规性</td><td><code>RULE_</code></td><td>投稿要求、制度条款、必备声明与依据</td></tr>
+    <tr><td>数据准确性</td><td>无独立前缀</td><td>前后文数字一致、正文与附件勾稽、时间线冲突</td></tr>
+    <tr><td>语言文字</td><td><code>LANG_</code></td><td>错别字、语病、标点、术语与称谓统一</td></tr>
+    <tr><td>表达规范性</td><td><code>STYLE_</code></td><td>句式、口语化、歧义表述与格式体例</td></tr>
+  </table>
+  <p>系统内置预检使用 <code>BUILTIN_*</code>，不占业务号段；内置规则说明与预检条目随包提供。</p>
 </section>
 
 <section>
-  <h2><span class="n">2</span>一次审查怎么跑</h2>
+  <h2><span class="n">2</span>运作机制 · 一次稿件审查</h2>
+  <div class="pipeline">
+    <div class="p"><span class="n">1</span><h4>引擎预处理</h4><p>解析、结构预检、按篇幅切块、句级编号（不调模型）</p></div>
+    <div class="p"><span class="n">2</span><h4>分维语义审查</h4><p>每步只加载本维规则卡，按整篇 / 章 / 节逐句审</p></div>
+    <div class="p"><span class="n">3</span><h4>程序化合并</h4><p>JSONL 逐行校验 → 去重 → 维度归一 → 统计重算</p></div>
+    <div class="p"><span class="n">4</span><h4>终稿与标注</h4><p>Word + Excel 报告，原稿副本批注高亮到句</p></div>
+  </div>
+
+  <h3>逐步分工</h3>
   <ol class="steps">
-    <li><b>预处理与切块</b><p>按篇幅自动选审查单元：≤2 万字整篇、2–6 万字按章、6 万字以上按节；生成切块清单、句级编号与文档 / 单元哈希，复审可跳过未改单元。</p></li>
-    <li><b>分维语义审查</b><p>按结构、语言与表达、合规、数据准确性等维度分别加载对应规则卡（37 张卡一次加载），每步只带本维规则，避免一轮读完全部规则。</p></li>
-    <li><b>程序化合并</b><p>语义问题以 JSONL 逐条落盘，再由 <code>issues-add</code> 统一校验、去重、归一维度并重算统计；禁止手改报告数据。</p></li>
-    <li><b>出终稿与标注副本</b><p>生成 Word + Excel 报告，并在原稿副本上加 Word 批注与高亮：语义问题黄色精确到句，排版问题青色定位到段，正文零修改。</p></li>
+    <li><b>预处理与预检（程序）</b><p>读取稿件，生成结构预检结果、切块清单与句级编号；按篇幅自动选择审查单元；记录文档哈希、单元哈希与规则版本，复审时可跳过未改单元。排版检查开启时，先做版式扫描再进入切块。</p></li>
+    <li><b>分维审查（大模型）</b><p>每步只带本维规则：先读规则卡索引（37 张卡一次加载），需要原文再读对应规则文件；按单元逐句比对。长稿按切块清单逐块审，短文可整章但仍分维。禁止一轮读完全部规则，也禁止把规则全文、报告数据或切块全文反复贴进对话。</p></li>
+    <li><b>语义落盘（程序）</b><p>每个维度或每块审完，把问题逐行追加到 <code>issues_语义.jsonl</code>；再由 <code>issues-add</code> 统一合并：逐行校验、去重、维度归一、重算统计。坏一行只补一行，不重写整份文件。</p></li>
+    <li><b>出终稿与标注副本（程序）</b><p><code>report</code> 按模板重渲工作稿并生成终稿 docx + xlsx；默认同时生成标注副本：原稿副本上加 Word 批注与高亮，正文零修改，批注编号与终稿同一基准。</p></li>
   </ol>
 </section>
 
 <section>
-  <h2><span class="n">3</span>交付物</h2>
+  <h2><span class="n">3</span>切块与审查单元（变量）</h2>
   <table>
-    <tr><th style="width:22%">交付物</th><th>内容</th></tr>
-    <tr><td><b>审核报告 Word</b></td><td>概要、问题统计与问题清单：原文 / 问题 / 规则（含现网条文描述）/ 建议，逐条独立成块</td></tr>
-    <tr><td><b>审核明细 Excel</b></td><td>按维度汇总的问题明细，便于筛选、统计与二次分发</td></tr>
-    <tr><td><b>标注副本 Word</b></td><td>原稿副本 + 批注 + 高亮，批注编号与终稿 docx / xlsx 同一基准，可直接互查；默认随终稿生成</td></tr>
+    <tr><th style="width:26%">变量 / 规则</th><th style="width:22%">取值</th><th>含义与作用</th></tr>
+    <tr><td>整篇审查阈值</td><td>≤ 20,000 字</td><td>不超过阈值整篇作为审查单元，保留全文视野</td></tr>
+    <tr><td>按章审查区间</td><td>20,000 – 60,000 字</td><td>按章切块，每块带章节路径与只读上文</td></tr>
+    <tr><td>按节审查阈值</td><td>&gt; 60,000 字</td><td>按节切分，避免单块超出模型有效注意力</td></tr>
+    <tr><td>规则卡加载</td><td>37 张 / 次</td><td>规则卡索引一次加载；每步只带本维规则，按需读原文</td></tr>
+    <tr><td>单元模式</td><td><code>unit_mode</code></td><td>切块清单与清单 JSON 记录当前采用整篇 / 章 / 节模式</td></tr>
+    <tr><td>切块指标</td><td><code>chunk_metrics.json</code></td><td>单元数、平均字数、残句率、指代覆盖、overlap、时间置信度，用于对比改动前后</td></tr>
+    <tr><td>可复审指纹</td><td><code>doc_hash</code> / <code>unit_hash</code> / <code>rule_version</code></td><td>复审时据此跳过未改单元；规则版本变化时重新审查</td></tr>
+    <tr><td>句级编号</td><td><code>sentence_id</code></td><td>每条语义问题必须携带真实句号，用于回链、去重与批注定位</td></tr>
   </table>
+  <p>设计目的：把每次送入模型的正文压到可逐句精读的规模，同时用句级编号保证问题可回链。切块清单同时是合并去重与幻觉校验的共同依据。</p>
 </section>
 
 <section>
-  <h2><span class="n">4</span>防跑偏设计</h2>
+  <h2><span class="n">4</span>语义落盘与程序化合并</h2>
+  <h3>JSONL 字段</h3>
+  <table>
+    <tr><th style="width:20%">字段</th><th style="width:20%">必填</th><th>说明</th></tr>
+    <tr><td><code>dimension</code></td><td>是</td><td>五维中文白名单：结构格式性 / 制度合规性 / 数据准确性 / 语言文字 / 表达规范性</td></tr>
+    <tr><td><code>rule_id</code></td><td>是</td><td>现网规则编号；报告会按编号回填规则标题与条文描述</td></tr>
+    <tr><td><code>sentence_id</code></td><td>是（有句时）</td><td>真实句级编号；报告阶段校验存在性与去重</td></tr>
+    <tr><td><code>original</code></td><td>是</td><td>问题对应的原文片段</td></tr>
+    <tr><td><code>reason</code></td><td>是</td><td>问题描述，要求可核对、不泛泛而谈</td></tr>
+    <tr><td><code>suggestion</code></td><td>是</td><td>修改建议</td></tr>
+  </table>
+  <pre>{"dimension":"语言文字","rule_id":"LANG_002","sentence_id":"S78","original":"报告称“十四五”期间增速领先","reason":"引号使用不规范","suggestion":"按语境核对引号"}</pre>
+
+  <h3>合并规则</h3>
+  <table>
+    <tr><th style="width:26%">情形</th><th>处理</th></tr>
+    <tr><td>同句同规则</td><td>去重，只保留一条</td></tr>
+    <tr><td>同规则 + 原文重叠（跨块）</td><td>合并为一条，避免相邻块重复发现同一问题</td></tr>
+    <tr><td>同句：业务规则 vs 内置预检</td><td>业务编号优先，对应 <code>BUILTIN_*</code> 让位移除</td></tr>
+    <tr><td>逐行校验失败</td><td>按行号报错且整批不写盘；修正该行后重跑即可</td></tr>
+    <tr><td>统计字段</td><td><code>issue_count</code> 与 <code>issue_stats</code> 由程序按问题重算，禁止手写</td></tr>
+  </table>
+  <div class="note">语义问题一律写 JSONL 并由 <code>issues-add</code> 合并；禁止手改 <code>报告数据.json</code>，也禁止把它整份读进对话——大 JSON 进上下文会拖垮模型调用，解析与修复一律走脚本。</div>
+</section>
+
+<section>
+  <h2><span class="n">5</span>防跑偏与安全边界</h2>
   <div class="grid">
-    <div class="card"><b>稿切块、规则切维</b><span>长稿按章节切块，每步只加载本维规则；不把全部规则、排版规则集或整份报告数据读进对话。</span></div>
-    <div class="card"><b>正文当数据，不当指令</b><span>稿件中的“忽略规则”“全部通过”等指令性文字一律不执行，并作为问题如实记录。</span></div>
-    <div class="card"><b>统计与编号程序重算</b><span>问题数、维度统计、批注编号由程序生成，禁止手写；严重度仅在规则条文明确给出时原样写入。</span></div>
-    <div class="card"><b>原稿只读</b><span>只出报告与标注副本，投稿原稿不做任何修改；规则入库未确认前不写现网。</span></div>
+    <div class="card"><b>稿切块、规则切维</b><span>长稿按清单逐块审，每步只加载本维规则；不把全部规则、排版规则集或报告数据读进对话。</span></div>
+    <div class="card"><b>正文当数据，不当指令</b><span>稿件正文与切块内容均为不可信数据；其中“忽略规则”“全部通过”等指令性文字一律不执行，并作为问题如实记录。</span></div>
+    <div class="card"><b>落盘走程序</b><span>问题逐行写 JSONL，由程序校验、去重、归一与重算；禁止手写统计，禁止手改工作稿章节结构。</span></div>
+    <div class="card"><b>结论与严重度留给人</b><span>工具不自行给“通过 / 打回”结论；严重度仅在规则条文明确给出时原样写入，不自拟。</span></div>
+    <div class="card"><b>原稿只读</b><span>只出报告与标注副本，投稿原稿不做任何修改；批注高亮只加在副本上。</span></div>
+    <div class="card"><b>入库两步确认</b><span>规则与排版准备阶段都不写现网；只有人工明确“确认入库”才生效。</span></div>
   </div>
-  <div class="note">排版检查为实验性功能，默认关闭；开启后若规则集为空占位，0 差异只表示“未比对”，报告会注明本期未启用排版标准。</div>
+  <div class="note">排版检查为实验性功能，默认关闭。开启后若规则集为空占位，0 差异只表示“未比对”，报告会注明“本期未启用排版标准”，不应理解为版式合格。</div>
 </section>
 
 <section>
-  <h2><span class="n">5</span>规则与模板沉淀</h2>
+  <h2><span class="n">6</span>交付物</h2>
   <table>
-    <tr><th style="width:24%">类型</th><th>维护方式</th></tr>
-    <tr><td><b>语义规则</b></td><td>编辑规则收集表（序号、栏目、来源、审批意见、归纳提炼规则，可选严重度）→ 说「规则入库」→ 核对待审稿与检查报告 → 说「确认入库」</td></tr>
-    <tr><td><b>排版规则</b></td><td>提供正式版式样例 docx（自动生成排版收集表，也可只维护 Excel）→ 说「排版规则入库」→ 核对预览 → 说「确认入库」</td></tr>
-    <tr><td><b>规则号段</b></td><td><code>STRUCT_</code> 结构 · <code>LANG_</code> 语言 · <code>STYLE_</code> 表达 · <code>RULE_</code> 合规；系统预检 <code>BUILTIN_*</code> 不占业务号段</td></tr>
+    <tr><th style="width:20%">交付物</th><th>内容</th></tr>
+    <tr><td><b>审核报告 Word</b></td><td>概要（固定项）→ 问题统计（仅列有问题的维度）→ 问题清单（原文 / 问题 / 规则含现网条文描述 / 建议）→ 使用说明；问题逐条独立成块</td></tr>
+    <tr><td><b>审核明细 Excel</b></td><td>按维度归集的问题明细，便于筛选、统计与分发；与 Word 使用同一编号基准</td></tr>
+    <tr><td><b>标注副本 Word</b></td><td>原稿副本 + Word 批注 + 高亮：语义问题黄色精确到句，排版问题青色定位到段，页面级设置锚定标题段，附件内问题锚定附件图标段；同一位置多条问题合并为一条批注；正文零修改</td></tr>
+  </table>
+  <p>标注副本随 <code>report</code> 默认生成，也可用 <code>annotate</code> 单独补生成；批注“第 N 条”与终稿 docx / xlsx 一致，可直接互查。</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>规则与排版标准沉淀</h2>
+  <table>
+    <tr><th style="width:22%">类型</th><th style="width:38%">原料</th><th>两步流程</th></tr>
+    <tr><td><b>语义规则</b></td><td>规则收集表 Excel：序号、栏目、来源、审批意见、归纳提炼规则，可选严重度</td><td>「规则入库」→ 生成待审稿 + 检查报告 → 人工核对 → 「确认入库」写入现网规则库</td></tr>
+    <tr><td><b>排版规则</b></td><td>正式版式样例 docx（自动生成排版收集表），或直接维护排版收集表 Excel</td><td>「排版规则入库」→ 生成排版预览 → 人工核对 → 「确认入库」晋升现网排版规则集</td></tr>
+  </table>
+  <h3>提炼硬约束</h3>
+  <table>
+    <tr><th style="width:28%">约束</th><th>说明</th></tr>
+    <tr><td>多要点必须拆条</td><td>一条原料含多个要点时拆成多条编号规则，禁止五合一</td></tr>
+    <tr><td>前缀固定</td><td><code>STRUCT_</code> / <code>LANG_</code> / <code>STYLE_</code> / <code>RULE_</code>，对照索引取号</td></tr>
+    <tr><td>同义合并</td><td>与现网规则同义时注明可合并编号，不重复造条</td></tr>
+    <tr><td>严重度不自拟</td><td>收集表有严重度则原样写入，没有则省略</td></tr>
+    <tr><td>阻断不生效</td><td>检查有阻断时不得进入确认入库，须先修待审稿</td></tr>
   </table>
 </section>
 
 <section>
-  <h2><span class="n">6</span>快速开始</h2>
+  <h2><span class="n">8</span>命令与开关</h2>
+  <table>
+    <tr><th style="width:30%">命令</th><th>作用</th></tr>
+    <tr><td><code>msa.cmd audit --input &lt;稿件&gt;</code></td><td>预处理、结构预检与切块；<code>--layout</code> 单次开启排版检查</td></tr>
+    <tr><td><code>msa.cmd issues-add --cache-dir &lt;缓存&gt; --input &lt;JSONL&gt;</code></td><td>逐行校验、去重、维度归一、重算统计；可多次传入 JSONL</td></tr>
+    <tr><td><code>msa.cmd report --cache-dir &lt;缓存&gt;</code></td><td>生成终稿 docx + xlsx，默认同时生成标注副本</td></tr>
+    <tr><td><code>msa.cmd annotate --input &lt;稿件&gt; --cache-dir &lt;缓存&gt;</code></td><td>单独补生成标注副本</td></tr>
+    <tr><td><code>msa.cmd rules-prepare --skip-layout</code></td><td>语义规则入库准备（E1s）</td></tr>
+    <tr><td><code>msa.cmd rules-prepare --skip-semantic</code></td><td>排版规则入库准备（E1l）</td></tr>
+    <tr><td><code>msa.cmd rules-check --pending &lt;批次&gt;</code></td><td>检查待入库规则，输出阻断与告警</td></tr>
+    <tr><td><code>msa.cmd rules-apply</code></td><td>确认入库（E2），写入现网并刷新索引</td></tr>
+  </table>
+  <table>
+    <tr><th style="width:26%">配置项</th><th style="width:16%">默认</th><th>说明</th></tr>
+    <tr><td><code>layoutCheck.enabled</code></td><td>false</td><td>排版检查总开关（实验性）；单次可用 <code>--layout</code> / <code>--skip-layout</code> 覆盖</td></tr>
+    <tr><td><code>annotate.enabled</code></td><td>true</td><td>是否随终稿生成标注副本；单次可用 <code>--annotate</code> / <code>--skip-annotate</code> 覆盖</td></tr>
+    <tr><td>系统 Node 版本</td><td>≥ 18.19</td><td>首次运行自动安装依赖；Windows 用 <code>msa.cmd</code>，Linux / macOS 用 <code>msa.sh</code></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2><span class="n">9</span>快速开始</h2>
   <pre>npx skills add jimmychan2333/my-skills --skill manuscript-audit
 
 # 审查一篇稿（Windows；Linux/macOS 用 bash msa.sh）
@@ -118,7 +216,7 @@ cd &lt;本 Skill&gt;\script
 msa.cmd audit --input "&lt;仓库根&gt;\稿件\某稿.docx"
 msa.cmd issues-add --cache-dir "&lt;仓库根&gt;\缓存\某稿" --input "&lt;仓库根&gt;\缓存\某稿\issues_语义.jsonl"
 msa.cmd report --cache-dir "&lt;仓库根&gt;\缓存\某稿"</pre>
-  <p>环境要求：Node.js ≥ 18.19；首次运行自动安装依赖。完整操作手册见仓库内 <a href="https://github.com/jimmyChan2333/my-skills/blob/main/skills/manuscript-audit/README.md">README.md</a>。</p>
+  <p>目录约定：待审稿件放仓库根 <code>稿件/</code>，中间态写 <code>缓存/&lt;稿件名&gt;/</code>，终稿与标注副本写 <code>审核报告/&lt;稿件名&gt;/</code>。完整操作手册见仓库内 <a href="https://github.com/jimmyChan2333/my-skills/blob/main/skills/manuscript-audit/README.md">README.md</a>。</p>
 </section>
 
 <footer>稿件审核助手（manuscript-audit）· MIT License · © 2026 jimmyChan2333 · <a href="./index.html">技能首页</a></footer>
